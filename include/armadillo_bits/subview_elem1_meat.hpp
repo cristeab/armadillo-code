@@ -826,12 +826,12 @@ subview_elem1<eT,T1>::extract(Mat<eT>& actual_out, const subview_elem1<eT,T1>& i
   const uword* aa_mem    = aa.memptr();
   const uword  aa_n_elem = aa.n_elem;
   
-  const Mat<eT>& m_local = in.m;
+  const Mat<eT>& m = in.m;
   
-  const eT*   m_mem    = m_local.memptr();
-  const uword m_n_elem = m_local.n_elem;
+  const eT*   m_mem    = m.memptr();
+  const uword m_n_elem = m.n_elem;
   
-  const bool alias = (&actual_out == &m_local);
+  const bool alias = (&actual_out == &m);
   
   if(alias)  { arma_debug_print("subview_elem1::extract(): aliasing detected"); }
   
