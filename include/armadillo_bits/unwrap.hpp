@@ -238,6 +238,7 @@ template<typename T1>
 struct quasi_unwrap_default
   {
   typedef typename T1::elem_type eT;
+  typedef Mat<eT>                stored_type;
   
   inline
   quasi_unwrap_default(const T1& A)
@@ -263,6 +264,7 @@ template<typename T1>
 struct quasi_unwrap_fixed
   {
   typedef typename T1::elem_type eT;
+  typedef T1                     stored_type;
   
   inline explicit
   quasi_unwrap_fixed(const T1& A)
@@ -317,6 +319,8 @@ struct quasi_unwrap : public quasi_unwrap_redirect<T1, is_Mat_fixed<T1>::value>:
 template<typename eT>
 struct quasi_unwrap< Mat<eT> >
   {
+  typedef Mat<eT> stored_type;
+  
   inline
   quasi_unwrap(const Mat<eT>& A)
     : M(A)
@@ -339,6 +343,8 @@ struct quasi_unwrap< Mat<eT> >
 template<typename eT>
 struct quasi_unwrap< Row<eT> >
   {
+  typedef Row<eT> stored_type;
+  
   inline
   quasi_unwrap(const Row<eT>& A)
     : M(A)
@@ -361,6 +367,8 @@ struct quasi_unwrap< Row<eT> >
 template<typename eT>
 struct quasi_unwrap< Col<eT> >
   {
+  typedef Col<eT> stored_type;
+  
   inline
   quasi_unwrap(const Col<eT>& A)
     : M(A)
@@ -383,6 +391,8 @@ struct quasi_unwrap< Col<eT> >
 template<typename eT>
 struct quasi_unwrap< subview<eT> >
   {
+  typedef Mat<eT> stored_type;
+  
   inline
   quasi_unwrap(const subview<eT>& A)
     : sv( A                                                  )
@@ -407,6 +417,8 @@ struct quasi_unwrap< subview<eT> >
 template<typename eT>
 struct quasi_unwrap< subview_row<eT> >
   {
+  typedef Row<eT> stored_type;
+  
   inline
   quasi_unwrap(const subview_row<eT>& A)
     : sv( A                    )
@@ -431,6 +443,8 @@ struct quasi_unwrap< subview_row<eT> >
 template<typename eT>
 struct quasi_unwrap< subview_col<eT> >
   {
+  typedef Col<eT> stored_type;
+  
   inline
   quasi_unwrap(const subview_col<eT>& A)
     : orig( A.m )
@@ -455,6 +469,8 @@ struct quasi_unwrap< subview_col<eT> >
 template<typename eT>
 struct quasi_unwrap< subview_cols<eT> >
   {
+  typedef Mat<eT> stored_type;
+  
   inline
   quasi_unwrap(const subview_cols<eT>& A)
     : orig( A.m )
@@ -479,6 +495,8 @@ struct quasi_unwrap< subview_cols<eT> >
 template<typename out_eT, typename T1, typename T2, typename glue_type>
 struct quasi_unwrap< mtGlue<out_eT, T1, T2, glue_type> >
   {
+  typedef Mat<out_eT> stored_type;
+  
   inline
   quasi_unwrap(const mtGlue<out_eT, T1, T2, glue_type>& A)
     : M(A)
@@ -501,6 +519,8 @@ struct quasi_unwrap< mtGlue<out_eT, T1, T2, glue_type> >
 template<typename out_eT, typename T1, typename op_type>
 struct quasi_unwrap< mtOp<out_eT, T1, op_type> >
   {
+  typedef Mat<out_eT> stored_type;
+  
   inline
   quasi_unwrap(const mtOp<out_eT, T1, op_type>& A)
     : M(A)
@@ -524,6 +544,7 @@ template<typename T1>
 struct quasi_unwrap< Op<T1, op_vectorise_col> >
   {
   typedef typename T1::elem_type eT;
+  typedef Mat<eT>                stored_type;
   
   inline
   quasi_unwrap(const Op<T1, op_vectorise_col>& A)
@@ -549,6 +570,8 @@ struct quasi_unwrap< Op<T1, op_vectorise_col> >
 template<typename eT>
 struct quasi_unwrap< Op<Col<eT>, op_strans> >
   {
+  typedef Row<eT> stored_type;
+  
   inline
   quasi_unwrap(const Op<Col<eT>, op_strans>& A)
     : orig(A.m)
@@ -573,6 +596,8 @@ struct quasi_unwrap< Op<Col<eT>, op_strans> >
 template<typename eT>
 struct quasi_unwrap< Op<Row<eT>, op_strans> >
   {
+  typedef Col<eT> stored_type;
+  
   inline
   quasi_unwrap(const Op<Row<eT>, op_strans>& A)
     : orig(A.m)
@@ -597,6 +622,8 @@ struct quasi_unwrap< Op<Row<eT>, op_strans> >
 template<typename eT>
 struct quasi_unwrap< Op<subview_col<eT>, op_strans> >
   {
+  typedef Row<eT> stored_type;
+  
   inline
   quasi_unwrap(const Op<subview_col<eT>, op_strans>& A)
     : orig( A.m.m )
@@ -629,6 +656,8 @@ struct quasi_unwrap_Col_htrans
 template<typename eT>
 struct quasi_unwrap_Col_htrans< Op<Col<eT>, op_htrans> >
   {
+  typedef Row<eT> stored_type;
+  
   inline
   quasi_unwrap_Col_htrans(const Op<Col<eT>, op_htrans>& A)
     : orig(A.m)
@@ -693,6 +722,8 @@ struct quasi_unwrap_Row_htrans
 template<typename eT>
 struct quasi_unwrap_Row_htrans< Op<Row<eT>, op_htrans> >
   {
+  typedef Col<eT> stored_type;
+  
   inline
   quasi_unwrap_Row_htrans(const Op<Row<eT>, op_htrans>& A)
     : orig(A.m)
@@ -757,6 +788,8 @@ struct quasi_unwrap_subview_col_htrans
 template<typename eT>
 struct quasi_unwrap_subview_col_htrans< Op<subview_col<eT>, op_htrans> >
   {
+  typedef Row<eT> stored_type;
+  
   inline
   quasi_unwrap_subview_col_htrans(const Op<subview_col<eT>, op_htrans>& A)
     : orig(A.m.m)
@@ -814,6 +847,7 @@ template<typename T1>
 struct quasi_unwrap< CubeToMatOp<T1, op_vectorise_cube_col> >
   {
   typedef typename T1::elem_type eT;
+  typedef Mat<eT>                stored_type;
   
   inline
   quasi_unwrap(const CubeToMatOp<T1, op_vectorise_cube_col>& A)
@@ -839,6 +873,8 @@ struct quasi_unwrap< CubeToMatOp<T1, op_vectorise_cube_col> >
 template<typename eT>
 struct quasi_unwrap< SpToDOp<SpMat<eT>, op_sp_nonzeros> >
   {
+  typedef Mat<eT> stored_type;
+  
   inline
   quasi_unwrap(const SpToDOp<SpMat<eT>, op_sp_nonzeros>& A)
     : orig( A.m )
