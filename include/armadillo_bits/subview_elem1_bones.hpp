@@ -35,9 +35,9 @@ class subview_elem1 : public Base< eT, subview_elem1<eT,T1> >
   
   static constexpr bool has_subview = true;
   
-  arma_aligned const Mat<eT>         fake_m;
-  arma_aligned const Mat<eT>&        m;
-  arma_aligned const Base<uword,T1>& a;
+  const Mat<eT>         fake_m;
+  const Mat<eT>&        m;
+  const Base<uword,T1>& a;
   
   
   protected:
