@@ -972,128 +972,21 @@ subview_elem2<eT,T1,T2>::extract_noalias(Mat<eT>& out, const subview_elem2<eT,T1
 template<typename eT, typename T1, typename T2>
 inline
 void
-subview_elem2<eT,T1,T2>::extract(Mat<eT>& actual_out, const subview_elem2<eT,T1,T2>& in)
+subview_elem2<eT,T1,T2>::extract(Mat<eT>& out, const subview_elem2<eT,T1,T2>& in)
   {
   arma_debug_sigprint();
   
-  const Mat<eT>& m = in.m;
-  
-  const uword m_n_rows = m.n_rows;
-  const uword m_n_cols = m.n_cols;
-  
-  const bool alias = (&actual_out == &m);
-  
-  if(alias)  { arma_debug_print("subview_elem2::extract(): aliasing detected"); }
-  
-  Mat<eT>* tmp_out = alias ? new Mat<eT>() : nullptr;
-  Mat<eT>& out     = alias ? *tmp_out      : actual_out;
-  
-  if( (in.all_rows == false) && (in.all_cols == false) )
+  if(in.is_alias(out))
     {
-    const unwrap_check_mixed<T1> U1(in.base_ri.get_ref(), actual_out);
-    const unwrap_check_mixed<T2> U2(in.base_ci.get_ref(), actual_out);
+    Mat<eT> tmp;
     
-    const umat& ri = U1.M;
-    const umat& ci = U2.M;
+    subview_elem2<eT,T1,T2>::extract_noalias(tmp, in);
     
-    arma_conform_check
-      (
-      ( ((ri.is_vec() == false) && (ri.is_empty() == false)) || ((ci.is_vec() == false) && (ci.is_empty() == false)) ),
-      "Mat::elem(): given object must be a vector"
-      );
-    
-    const uword* ri_mem    = ri.memptr();
-    const uword  ri_n_elem = ri.n_elem;
-    
-    const uword* ci_mem    = ci.memptr();
-    const uword  ci_n_elem = ci.n_elem;
-    
-    out.set_size(ri_n_elem, ci_n_elem);
-    
-    eT*   out_mem   = out.memptr();
-    uword out_count = 0;
-    
-    for(uword ci_count=0; ci_count < ci_n_elem; ++ci_count)
-      {
-      const uword col = ci_mem[ci_count];
-      
-      arma_conform_check_bounds( (col >= m_n_cols), "Mat::elem(): index out of bounds" );
-      
-      for(uword ri_count=0; ri_count < ri_n_elem; ++ri_count)
-        {
-        const uword row = ri_mem[ri_count];
-        
-        arma_conform_check_bounds( (row >= m_n_rows), "Mat::elem(): index out of bounds" );
-        
-        out_mem[out_count] = m.at(row,col);
-        ++out_count;
-        }
-      }
+    out.steal_mem(tmp);
     }
   else
-  if( (in.all_rows == true) && (in.all_cols == false) )
     {
-    const unwrap_check_mixed<T2> U2(in.base_ci.get_ref(), m);
-    
-    const umat& ci = U2.M;
-    
-    arma_conform_check
-      (
-      ( (ci.is_vec() == false) && (ci.is_empty() == false) ),
-      "Mat::elem(): given object must be a vector"
-      );
-    
-    const uword* ci_mem    = ci.memptr();
-    const uword  ci_n_elem = ci.n_elem;
-    
-    out.set_size(m_n_rows, ci_n_elem);
-    
-    for(uword ci_count=0; ci_count < ci_n_elem; ++ci_count)
-      {
-      const uword col = ci_mem[ci_count];
-      
-      arma_conform_check_bounds( (col >= m_n_cols), "Mat::elem(): index out of bounds" );
-      
-      arrayops::copy( out.colptr(ci_count), m.colptr(col), m_n_rows );
-      }
-    }
-  else
-  if( (in.all_rows == false) && (in.all_cols == true) )
-    {
-    const unwrap_check_mixed<T1> U1(in.base_ri.get_ref(), m);
-    
-    const umat& ri = U1.M;
-    
-    arma_conform_check
-      (
-      ( (ri.is_vec() == false) && (ri.is_empty() == false) ),
-      "Mat::elem(): given object must be a vector"
-      );
-    
-    const uword* ri_mem    = ri.memptr();
-    const uword  ri_n_elem = ri.n_elem;
-    
-    out.set_size(ri_n_elem, m_n_cols);
-    
-    for(uword col=0; col < m_n_cols; ++col)
-      {
-      for(uword ri_count=0; ri_count < ri_n_elem; ++ri_count)
-        {
-        const uword row = ri_mem[ri_count];
-        
-        arma_conform_check_bounds( (row >= m_n_rows), "Mat::elem(): index out of bounds" );
-        
-        out.at(ri_count,col) = m.at(row,col);
-        }
-      }
-    }
-  
-  
-  if(alias)
-    {
-    actual_out.steal_mem(out);
-    
-    delete tmp_out;
+    subview_elem2<eT,T1,T2>::extract_noalias(out, in);
     }
   }
 

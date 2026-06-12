@@ -651,62 +651,21 @@ subview_elem1<eT,T1>::extract_noalias(Mat<eT>& out, const subview_elem1<eT,T1>& 
 template<typename eT, typename T1>
 inline
 void
-subview_elem1<eT,T1>::extract(Mat<eT>& actual_out, const subview_elem1<eT,T1>& in)
+subview_elem1<eT,T1>::extract(Mat<eT>& out, const subview_elem1<eT,T1>& in)
   {
   arma_debug_sigprint();
   
-  const unwrap_check_mixed<T1> U(in.a.get_ref(), actual_out);
-  const umat& aa = U.M;
-  
-  if(resolves_to_vector<T1>::no)
+  if(in.is_alias(out))
     {
-    arma_conform_check( ( (aa.is_vec() == false) && (aa.is_empty() == false) ), "Mat::elem(): given object must be a vector" );
+    Mat<eT> tmp;
+    
+    subview_elem1<eT,T1>::extract_noalias(tmp, in);
+    
+    out.steal_mem(tmp);
     }
-  
-  const uword* aa_mem    = aa.memptr();
-  const uword  aa_n_elem = aa.n_elem;
-  
-  const Mat<eT>& m = in.m;
-  
-  const eT*   m_mem    = m.memptr();
-  const uword m_n_elem = m.n_elem;
-  
-  const bool alias = (&actual_out == &m);
-  
-  if(alias)  { arma_debug_print("subview_elem1::extract(): aliasing detected"); }
-  
-  Mat<eT>* tmp_out = alias ? new Mat<eT>() : nullptr;
-  Mat<eT>& out     = alias ? *tmp_out      : actual_out;
-  
-  out.set_size(aa_n_elem, 1);
-  
-  eT* out_mem = out.memptr();
-  
-  uword i,j;
-  for(i=0, j=1; j<aa_n_elem; i+=2, j+=2)
+  else
     {
-    const uword ii = aa_mem[i];
-    const uword jj = aa_mem[j];
-    
-    arma_conform_check_bounds( ( (ii >= m_n_elem) || (jj >= m_n_elem) ), "Mat::elem(): index out of bounds" );
-    
-    out_mem[i] = m_mem[ii];
-    out_mem[j] = m_mem[jj];
-    }
-  
-  if(i < aa_n_elem)
-    {
-    const uword ii = aa_mem[i];
-    
-    arma_conform_check_bounds( (ii >= m_n_elem) , "Mat::elem(): index out of bounds" );
-    
-    out_mem[i] = m_mem[ii];
-    }
-  
-  if(alias)
-    {
-    actual_out.steal_mem(out);
-    delete tmp_out;
+    subview_elem1<eT,T1>::extract_noalias(out, in);
     }
   }
 
