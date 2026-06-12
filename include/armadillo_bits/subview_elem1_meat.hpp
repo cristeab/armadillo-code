@@ -75,33 +75,47 @@ subview_elem1<eT,T1>::inplace_op(const eT val)
   const uword* aa_mem    = aa.memptr();
   const uword  aa_n_elem = aa.n_elem;
   
+  bool ii_jj_bad = false;
+  
   uword iq,jq;
   for(iq=0, jq=1; jq < aa_n_elem; iq+=2, jq+=2)
     {
     const uword ii = aa_mem[iq];
     const uword jj = aa_mem[jq];
     
-    arma_conform_check_bounds( ( (ii >= m_n_elem) || (jj >= m_n_elem) ), "Mat::elem(): index out of bounds" );
-    
-    if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  val; m_mem[jj] =  val; }
-    if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += val; m_mem[jj] += val; }
-    if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= val; m_mem[jj] -= val; }
-    if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= val; m_mem[jj] *= val; }
-    if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= val; m_mem[jj] /= val; }
+    if( (ii < m_n_elem) && (jj < m_n_elem) )
+      {
+      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  val; m_mem[jj] =  val; }
+      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += val; m_mem[jj] += val; }
+      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= val; m_mem[jj] -= val; }
+      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= val; m_mem[jj] *= val; }
+      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= val; m_mem[jj] /= val; }
+      }
+    else
+      {
+      ii_jj_bad = true;
+      }
     }
   
   if(iq < aa_n_elem)
     {
     const uword ii = aa_mem[iq];
     
-    arma_conform_check_bounds( (ii >= m_n_elem) , "Mat::elem(): index out of bounds" ); 
-    
-    if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  val; }
-    if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += val; }
-    if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= val; }
-    if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= val; }
-    if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= val; }
+    if(ii < m_n_elem)
+      {
+      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  val; }
+      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += val; }
+      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= val; }
+      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= val; }
+      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= val; }
+      }
+    else
+      {
+      ii_jj_bad = true;
+      }
     }
+  
+  arma_conform_check_bounds( ii_jj_bad, "Mat::elem(): index out of bounds" );
   }
 
 
@@ -110,7 +124,7 @@ template<typename eT, typename T1>
 template<typename op_type, typename T2>
 inline
 void
-subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& x)
+subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& expr)
   {
   arma_debug_sigprint();
   
@@ -130,81 +144,57 @@ subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& x)
   const uword* aa_mem    = aa.memptr();
   const uword  aa_n_elem = aa.n_elem;
   
-  const Proxy<T2> P(x.get_ref());
+  typedef typename quasi_unwrap<T2>::stored_type U1_M_type;
   
-  arma_conform_check( (aa_n_elem != P.get_n_elem()), "Mat::elem(): size mismatch" );
+  const quasi_unwrap<T2       > U1(expr.get_ref());
+  const unwrap_check<U1_M_type> U2(U1.M, U1.is_alias(m_local));
   
-  const bool have_alias = P.is_alias(m);
+  const eT*   X_mem    = U2.M.memptr();
+  const uword X_n_elem = U2.M.n_elem;
   
-  if( (have_alias == false) && (Proxy<T2>::use_at == false) )
+  arma_conform_check( (aa_n_elem != X_n_elem), "Mat::elem(): size mismatch" );
+  
+  bool ii_jj_bad = false;
+  
+  uword iq,jq;
+  for(iq=0, jq=1; jq < aa_n_elem; iq+=2, jq+=2)
     {
-    typename Proxy<T2>::ea_type X = P.get_ea();
+    const uword ii = aa_mem[iq];
+    const uword jj = aa_mem[jq];
     
-    uword iq,jq;
-    for(iq=0, jq=1; jq < aa_n_elem; iq+=2, jq+=2)
+    if( (ii < m_n_elem) && (jj < m_n_elem) )
       {
-      const uword ii = aa_mem[iq];
-      const uword jj = aa_mem[jq];
-      
-      arma_conform_check_bounds( ( (ii >= m_n_elem) || (jj >= m_n_elem) ), "Mat::elem(): index out of bounds" );
-      
-      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  X[iq]; m_mem[jj]  = X[jq]; }
-      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += X[iq]; m_mem[jj] += X[jq]; }
-      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= X[iq]; m_mem[jj] -= X[jq]; }
-      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= X[iq]; m_mem[jj] *= X[jq]; }
-      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= X[iq]; m_mem[jj] /= X[jq]; }
+      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  X_mem[iq]; m_mem[jj]  = X_mem[jq]; }
+      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += X_mem[iq]; m_mem[jj] += X_mem[jq]; }
+      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= X_mem[iq]; m_mem[jj] -= X_mem[jq]; }
+      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= X_mem[iq]; m_mem[jj] *= X_mem[jq]; }
+      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= X_mem[iq]; m_mem[jj] /= X_mem[jq]; }
       }
-    
-    if(iq < aa_n_elem)
+    else
       {
-      const uword ii = aa_mem[iq];
-      
-      arma_conform_check_bounds( (ii >= m_n_elem) , "Mat::elem(): index out of bounds" );
-      
-      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  X[iq]; }
-      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += X[iq]; }
-      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= X[iq]; }
-      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= X[iq]; }
-      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= X[iq]; }
+      ii_jj_bad = true;
       }
     }
-  else
+  
+  if(iq < aa_n_elem)
     {
-    arma_debug_print("subview_elem1::inplace_op(): aliasing or use_at detected");
+    const uword ii = aa_mem[iq];
     
-    const unwrap_check<typename Proxy<T2>::stored_type> tmp(P.Q, have_alias);
-    const Mat<eT>& M = tmp.M;
-    
-    const eT* X = M.memptr();
-    
-    uword iq,jq;
-    for(iq=0, jq=1; jq < aa_n_elem; iq+=2, jq+=2)
+    if(ii < m_n_elem)
       {
-      const uword ii = aa_mem[iq];
-      const uword jj = aa_mem[jq];
-      
-      arma_conform_check_bounds( ( (ii >= m_n_elem) || (jj >= m_n_elem) ), "Mat::elem(): index out of bounds" );
-      
-      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  X[iq]; m_mem[jj]  = X[jq]; }
-      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += X[iq]; m_mem[jj] += X[jq]; }
-      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= X[iq]; m_mem[jj] -= X[jq]; }
-      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= X[iq]; m_mem[jj] *= X[jq]; }
-      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= X[iq]; m_mem[jj] /= X[jq]; }
+      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  X_mem[iq]; }
+      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += X_mem[iq]; }
+      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= X_mem[iq]; }
+      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= X_mem[iq]; }
+      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= X_mem[iq]; }
       }
-    
-    if(iq < aa_n_elem)
+    else
       {
-      const uword ii = aa_mem[iq];
-      
-      arma_conform_check_bounds( (ii >= m_n_elem) , "Mat::elem(): index out of bounds" );
-      
-      if(is_same_type<op_type, op_internal_equ  >::yes) { m_mem[ii] =  X[iq]; }
-      if(is_same_type<op_type, op_internal_plus >::yes) { m_mem[ii] += X[iq]; }
-      if(is_same_type<op_type, op_internal_minus>::yes) { m_mem[ii] -= X[iq]; }
-      if(is_same_type<op_type, op_internal_schur>::yes) { m_mem[ii] *= X[iq]; }
-      if(is_same_type<op_type, op_internal_div  >::yes) { m_mem[ii] /= X[iq]; }
+      ii_jj_bad = true;
       }
     }
+  
+  arma_conform_check_bounds( ii_jj_bad, "Mat::elem(): index out of bounds" );
   }
 
 
@@ -624,26 +614,55 @@ subview_elem1<eT,T1>::extract_noalias(Mat<eT>& out, const subview_elem1<eT,T1>& 
   
   eT* out_mem = out.memptr();
   
+  bool ii_jj_bad = false;
+  
   uword i,j;
   for(i=0, j=1; j<aa_n_elem; i+=2, j+=2)
     {
     const uword ii = aa_mem[i];
     const uword jj = aa_mem[j];
     
-    arma_conform_check_bounds( ( (ii >= m_n_elem) || (jj >= m_n_elem) ), "Mat::elem(): index out of bounds" );
+    eT m_ii_val;
+    eT m_jj_val;
     
-    out_mem[i] = m_mem[ii];
-    out_mem[j] = m_mem[jj];
+    if( (ii < m_n_elem) && (jj < m_n_elem) )
+      {
+      m_ii_val = m_mem[ii];
+      m_jj_val = m_mem[jj];
+      }
+    else
+      {
+      ii_jj_bad = true;
+      
+      m_ii_val = eT(0);
+      m_jj_val = eT(0);
+      }
+    
+    out_mem[i] = m_ii_val;
+    out_mem[j] = m_jj_val;
     }
   
   if(i < aa_n_elem)
     {
     const uword ii = aa_mem[i];
     
-    arma_conform_check_bounds( (ii >= m_n_elem) , "Mat::elem(): index out of bounds" );
+    eT m_ii_val;
     
-    out_mem[i] = m_mem[ii];
+    if(ii < m_n_elem)
+      {
+      m_ii_val = m_mem[ii];
+      }
+    else
+      {
+      ii_jj_bad = true;
+      
+      m_ii_val = eT(0);
+      }
+    
+    out_mem[i] = m_ii_val;
     }
+  
+  arma_conform_check_bounds( ii_jj_bad, "Mat::elem(): index out of bounds" );
   }
 
 
