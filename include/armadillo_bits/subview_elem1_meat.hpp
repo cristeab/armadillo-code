@@ -880,8 +880,8 @@ subview_elem1<eT,T1>::mat_inplace_op(Mat<eT>& out, const subview_elem1& in)
   {
   arma_debug_sigprint();
   
-  const unwrap<T1> tmp1(in.a.get_ref());
-  const umat& aa = tmp1.M;
+  const plain_unwrap<T1> tmp1(in.a.get_ref());
+  const umat& aa       = tmp1.M;
   
   if(resolves_to_vector<T1>::no)
     {

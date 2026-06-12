@@ -286,8 +286,10 @@ template<typename T1> struct ProxyCube;
 
 template<typename T1> struct diagmat_proxy;
 
-template<typename T1> struct unwrap;
+template<typename T1> struct plain_unwrap;
 template<typename T1> struct quasi_unwrap;
+template<typename T1> struct       unwrap_check_mixed;
+
 template<typename T1> struct unwrap_cube;
 template<typename T1> struct unwrap_spmat;
 
