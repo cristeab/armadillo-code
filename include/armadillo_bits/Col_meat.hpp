@@ -1210,6 +1210,25 @@ Col<eT>::at(const uword in_row, const uword) const
 
 template<typename eT>
 inline
+void
+Col<eT>::push_back(const eT val)
+  {
+  arma_debug_sigprint();
+  
+  if(Mat<eT>::mem_state != 0)
+    {
+    arma_conform_check(true, "Col::push_back(): unsupported operation as auxiliary memory is in use");
+    
+    return;
+    }
+  
+  Mat<eT>::vec_push_back(val, arma_colvec_indicator());
+  }
+
+
+
+template<typename eT>
+inline
 typename Col<eT>::row_iterator
 Col<eT>::begin_row(const uword row_num)
   {

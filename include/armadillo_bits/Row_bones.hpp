@@ -153,6 +153,7 @@ class Row : public Mat<eT>
   arma_warn_unused arma_inline       eT& at(const uword in_row, const uword in_col);
   arma_warn_unused arma_inline const eT& at(const uword in_row, const uword in_col) const;
   
+  inline void push_back(const eT val);
   
   inline constexpr bool is_vec()    const { return true;  }
   inline constexpr bool is_rowvec() const { return true;  }
@@ -267,6 +268,8 @@ class Row<eT>::fixed : public Row<eT>
   arma_warn_unused arma_inline const eT& at         (const uword in_row, const uword in_col) const;
   arma_warn_unused arma_inline       eT& operator() (const uword in_row, const uword in_col);
   arma_warn_unused arma_inline const eT& operator() (const uword in_row, const uword in_col) const;
+  
+  inline void push_back(const eT) = delete;
   
   arma_warn_unused arma_inline       eT* memptr();
   arma_warn_unused arma_inline const eT* memptr() const;
