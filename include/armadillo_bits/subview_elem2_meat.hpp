@@ -679,30 +679,17 @@ template<typename eT, typename T1, typename T2>
 template<typename T3, typename T4>
 inline
 void
-subview_elem2<eT,T1,T2>::operator_equ(const subview_elem2<eT,T3,T4>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_equ>(x);
-  }
-
-
-
-
-template<typename eT, typename T1, typename T2>
-template<typename T3, typename T4>
-inline
-void
 subview_elem2<eT,T1,T2>::operator= (const subview_elem2<eT,T3,T4>& x)
   {
   arma_debug_sigprint();
   
-  (*this).operator_equ(x);
+  const Mat<eT> tmp(x);
+  
+  inplace_op<op_internal_equ>(tmp);
   }
 
 
 
-//! work around compiler bugs
 template<typename eT, typename T1, typename T2>
 inline
 void
@@ -710,59 +697,9 @@ subview_elem2<eT,T1,T2>::operator= (const subview_elem2<eT,T1,T2>& x)
   {
   arma_debug_sigprint();
   
-  (*this).operator_equ(x);
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-template<typename T3, typename T4>
-inline
-void
-subview_elem2<eT,T1,T2>::operator+= (const subview_elem2<eT,T3,T4>& x)
-  {
-  arma_debug_sigprint();
+  const Mat<eT> tmp(x);
   
-  inplace_op<op_internal_plus>(x);
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-template<typename T3, typename T4>
-inline
-void
-subview_elem2<eT,T1,T2>::operator-= (const subview_elem2<eT,T3,T4>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_minus>(x);
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-template<typename T3, typename T4>
-inline
-void
-subview_elem2<eT,T1,T2>::operator%= (const subview_elem2<eT,T3,T4>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_schur>(x);
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-template<typename T3, typename T4>
-inline
-void
-subview_elem2<eT,T1,T2>::operator/= (const subview_elem2<eT,T3,T4>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_div>(x);
+  inplace_op<op_internal_equ>(tmp);
   }
 
 
@@ -1158,63 +1095,6 @@ subview_elem2<eT,T1,T2>::extract(Mat<eT>& actual_out, const subview_elem2<eT,T1,
     
     delete tmp_out;
     }
-  }
-
-
-
-// TODO: implement a dedicated function instead of creating a temporary (but lots of potential aliasing issues)
-template<typename eT, typename T1, typename T2>
-inline
-void
-subview_elem2<eT,T1,T2>::plus_inplace(Mat<eT>& out, const subview_elem2& in)
-  {
-  arma_debug_sigprint();
-  
-  const Mat<eT> tmp(in);
-  
-  out += tmp;
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-inline
-void
-subview_elem2<eT,T1,T2>::minus_inplace(Mat<eT>& out, const subview_elem2& in)
-  {
-  arma_debug_sigprint();
-  
-  const Mat<eT> tmp(in);
-  
-  out -= tmp;
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-inline
-void
-subview_elem2<eT,T1,T2>::schur_inplace(Mat<eT>& out, const subview_elem2& in)
-  {
-  arma_debug_sigprint();
-  
-  const Mat<eT> tmp(in);
-  
-  out %= tmp;
-  }
-
-
-
-template<typename eT, typename T1, typename T2>
-inline
-void
-subview_elem2<eT,T1,T2>::div_inplace(Mat<eT>& out, const subview_elem2& in)
-  {
-  arma_debug_sigprint();
-  
-  const Mat<eT> tmp(in);
-  
-  out /= tmp;
   }
 
 

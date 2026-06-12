@@ -110,103 +110,6 @@ template<typename eT, typename T1>
 template<typename op_type, typename T2>
 inline
 void
-subview_elem1<eT,T1>::inplace_op(const subview_elem1<eT,T2>& x)
-  {
-  arma_debug_sigprint();
-  
-  subview_elem1<eT,T1>& s = *this;
-  
-  if(&(s.m) == &(x.m))
-    {
-    arma_debug_print("subview_elem1::inplace_op(): aliasing detected");
-    
-    const Mat<eT> tmp(x);
-    
-    if(is_same_type<op_type, op_internal_equ  >::yes) { s.operator= (tmp); }
-    if(is_same_type<op_type, op_internal_plus >::yes) { s.operator+=(tmp); }
-    if(is_same_type<op_type, op_internal_minus>::yes) { s.operator-=(tmp); }
-    if(is_same_type<op_type, op_internal_schur>::yes) { s.operator%=(tmp); }
-    if(is_same_type<op_type, op_internal_div  >::yes) { s.operator/=(tmp); }
-    }
-  else
-    {
-          Mat<eT>& s_m_local = const_cast< Mat<eT>& >(s.m);
-    const Mat<eT>& x_m_local = x.m;
-    
-    const unwrap_check_mixed<T1> s_tmp(s.a.get_ref(), s_m_local);
-    const unwrap_check_mixed<T2> x_tmp(x.a.get_ref(), s_m_local);
-    
-    const umat& s_aa = s_tmp.M;
-    const umat& x_aa = x_tmp.M;
-    
-    arma_conform_check
-      (
-      ( ((s_aa.is_vec() == false) && (s_aa.is_empty() == false)) || ((x_aa.is_vec() == false) && (x_aa.is_empty() == false)) ),
-      "Mat::elem(): given object must be a vector"
-      );
-    
-    const uword* s_aa_mem = s_aa.memptr();
-    const uword* x_aa_mem = x_aa.memptr();
-    
-    const uword s_aa_n_elem = s_aa.n_elem;
-    
-    arma_conform_check( (s_aa_n_elem != x_aa.n_elem), "Mat::elem(): size mismatch" );
-    
-    
-          eT*   s_m_mem    = s_m_local.memptr();
-    const uword s_m_n_elem = s_m_local.n_elem;
-    
-    const eT*   x_m_mem    = x_m_local.memptr();
-    const uword x_m_n_elem = x_m_local.n_elem;
-    
-    uword iq,jq;
-    for(iq=0, jq=1; jq < s_aa_n_elem; iq+=2, jq+=2)
-      {
-      const uword s_ii = s_aa_mem[iq];
-      const uword s_jj = s_aa_mem[jq];
-      
-      const uword x_ii = x_aa_mem[iq];
-      const uword x_jj = x_aa_mem[jq];
-      
-      arma_conform_check_bounds
-        (
-        (s_ii >= s_m_n_elem) || (s_jj >= s_m_n_elem) || (x_ii >= x_m_n_elem) || (x_jj >= x_m_n_elem),
-        "Mat::elem(): index out of bounds"
-        );
-      
-      if(is_same_type<op_type, op_internal_equ  >::yes) { s_m_mem[s_ii]  = x_m_mem[x_ii]; s_m_mem[s_jj]  = x_m_mem[x_jj]; }
-      if(is_same_type<op_type, op_internal_plus >::yes) { s_m_mem[s_ii] += x_m_mem[x_ii]; s_m_mem[s_jj] += x_m_mem[x_jj]; }
-      if(is_same_type<op_type, op_internal_minus>::yes) { s_m_mem[s_ii] -= x_m_mem[x_ii]; s_m_mem[s_jj] -= x_m_mem[x_jj]; }
-      if(is_same_type<op_type, op_internal_schur>::yes) { s_m_mem[s_ii] *= x_m_mem[x_ii]; s_m_mem[s_jj] *= x_m_mem[x_jj]; }
-      if(is_same_type<op_type, op_internal_div  >::yes) { s_m_mem[s_ii] /= x_m_mem[x_ii]; s_m_mem[s_jj] /= x_m_mem[x_jj]; }
-      }
-    
-    if(iq < s_aa_n_elem)
-      {
-      const uword s_ii = s_aa_mem[iq];
-      const uword x_ii = x_aa_mem[iq];
-      
-      arma_conform_check_bounds
-        (
-        ( (s_ii >= s_m_n_elem) || (x_ii >= x_m_n_elem) ),
-        "Mat::elem(): index out of bounds"
-        );
-      
-      if(is_same_type<op_type, op_internal_equ  >::yes) { s_m_mem[s_ii]  = x_m_mem[x_ii]; }
-      if(is_same_type<op_type, op_internal_plus >::yes) { s_m_mem[s_ii] += x_m_mem[x_ii]; }
-      if(is_same_type<op_type, op_internal_minus>::yes) { s_m_mem[s_ii] -= x_m_mem[x_ii]; }
-      if(is_same_type<op_type, op_internal_schur>::yes) { s_m_mem[s_ii] *= x_m_mem[x_ii]; }
-      if(is_same_type<op_type, op_internal_div  >::yes) { s_m_mem[s_ii] /= x_m_mem[x_ii]; }
-      }
-    }
-  }
-
-
-
-template<typename eT, typename T1>
-template<typename op_type, typename T2>
-inline
-void
 subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& x)
   {
   arma_debug_sigprint();
@@ -601,30 +504,17 @@ template<typename eT, typename T1>
 template<typename T2>
 inline
 void
-subview_elem1<eT,T1>::operator_equ(const subview_elem1<eT,T2>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_equ>(x);
-  }
-
-
-
-
-template<typename eT, typename T1>
-template<typename T2>
-inline
-void
 subview_elem1<eT,T1>::operator= (const subview_elem1<eT,T2>& x)
   {
   arma_debug_sigprint();
   
-  (*this).operator_equ(x);
+  const Mat<eT> tmp(x);
+  
+  inplace_op<op_internal_equ>(tmp);
   }
 
 
 
-//! work around compiler bugs
 template<typename eT, typename T1>
 inline
 void
@@ -632,59 +522,9 @@ subview_elem1<eT,T1>::operator= (const subview_elem1<eT,T1>& x)
   {
   arma_debug_sigprint();
   
-  (*this).operator_equ(x);
-  }
-
-
-
-template<typename eT, typename T1>
-template<typename T2>
-inline
-void
-subview_elem1<eT,T1>::operator+= (const subview_elem1<eT,T2>& x)
-  {
-  arma_debug_sigprint();
+  const Mat<eT> tmp(x);
   
-  inplace_op<op_internal_plus>(x);
-  }
-
-
-
-template<typename eT, typename T1>
-template<typename T2>
-inline
-void
-subview_elem1<eT,T1>::operator-= (const subview_elem1<eT,T2>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_minus>(x);
-  }
-
-
-
-template<typename eT, typename T1>
-template<typename T2>
-inline
-void
-subview_elem1<eT,T1>::operator%= (const subview_elem1<eT,T2>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_schur>(x);
-  }
-
-
-
-template<typename eT, typename T1>
-template<typename T2>
-inline
-void
-subview_elem1<eT,T1>::operator/= (const subview_elem1<eT,T2>& x)
-  {
-  arma_debug_sigprint();
-  
-  inplace_op<op_internal_div>(x);
+  inplace_op<op_internal_equ>(tmp);
   }
 
 
@@ -868,112 +708,6 @@ subview_elem1<eT,T1>::extract(Mat<eT>& actual_out, const subview_elem1<eT,T1>& i
     actual_out.steal_mem(out);
     delete tmp_out;
     }
-  }
-
-
-
-template<typename eT, typename T1>
-template<typename op_type>
-inline
-void
-subview_elem1<eT,T1>::mat_inplace_op(Mat<eT>& out, const subview_elem1& in)
-  {
-  arma_debug_sigprint();
-  
-  const plain_unwrap<T1> tmp1(in.a.get_ref());
-  const umat& aa       = tmp1.M;
-  
-  if(resolves_to_vector<T1>::no)
-    {
-    arma_conform_check( ( (aa.is_vec() == false) && (aa.is_empty() == false) ), "Mat::elem(): given object must be a vector" );
-    }
-  
-  const uword* aa_mem    = aa.memptr();
-  const uword  aa_n_elem = aa.n_elem;
-  
-  const unwrap_check< Mat<eT> > tmp2(in.m, out);
-  const Mat<eT>& m_local      = tmp2.M;
-  
-  const eT*   m_mem    = m_local.memptr();
-  const uword m_n_elem = m_local.n_elem;
-  
-  arma_conform_check( (out.n_elem != aa_n_elem), "Mat::elem(): size mismatch" );
-  
-  eT* out_mem = out.memptr();
-  
-  uword i,j;
-  for(i=0, j=1; j<aa_n_elem; i+=2, j+=2)
-    {
-    const uword ii = aa_mem[i];
-    const uword jj = aa_mem[j];
-    
-    arma_conform_check_bounds( ( (ii >= m_n_elem) || (jj >= m_n_elem) ), "Mat::elem(): index out of bounds" );
-    
-    if(is_same_type<op_type, op_internal_plus >::yes) { out_mem[i] += m_mem[ii]; out_mem[j] += m_mem[jj]; }
-    if(is_same_type<op_type, op_internal_minus>::yes) { out_mem[i] -= m_mem[ii]; out_mem[j] -= m_mem[jj]; }
-    if(is_same_type<op_type, op_internal_schur>::yes) { out_mem[i] *= m_mem[ii]; out_mem[j] *= m_mem[jj]; }
-    if(is_same_type<op_type, op_internal_div  >::yes) { out_mem[i] /= m_mem[ii]; out_mem[j] /= m_mem[jj]; }
-    }
-  
-  if(i < aa_n_elem)
-    {
-    const uword ii = aa_mem[i];
-    
-    arma_conform_check_bounds( (ii >= m_n_elem) , "Mat::elem(): index out of bounds" );
-    
-    if(is_same_type<op_type, op_internal_plus >::yes) { out_mem[i] += m_mem[ii]; }
-    if(is_same_type<op_type, op_internal_minus>::yes) { out_mem[i] -= m_mem[ii]; }
-    if(is_same_type<op_type, op_internal_schur>::yes) { out_mem[i] *= m_mem[ii]; }
-    if(is_same_type<op_type, op_internal_div  >::yes) { out_mem[i] /= m_mem[ii]; }
-    }
-  }
-
-
-
-template<typename eT, typename T1>
-inline
-void
-subview_elem1<eT,T1>::plus_inplace(Mat<eT>& out, const subview_elem1& in)
-  {
-  arma_debug_sigprint();
-  
-  mat_inplace_op<op_internal_plus>(out, in);
-  }
-
-
-
-template<typename eT, typename T1>
-inline
-void
-subview_elem1<eT,T1>::minus_inplace(Mat<eT>& out, const subview_elem1& in)
-  {
-  arma_debug_sigprint();
-  
-  mat_inplace_op<op_internal_minus>(out, in);
-  }
-
-
-
-template<typename eT, typename T1>
-inline
-void
-subview_elem1<eT,T1>::schur_inplace(Mat<eT>& out, const subview_elem1& in)
-  {
-  arma_debug_sigprint();
-  
-  mat_inplace_op<op_internal_schur>(out, in);
-  }
-
-
-
-template<typename eT, typename T1>
-inline
-void
-subview_elem1<eT,T1>::div_inplace(Mat<eT>& out, const subview_elem1& in)
-  {
-  arma_debug_sigprint();
-  
-  mat_inplace_op<op_internal_div>(out, in);
   }
 
 
