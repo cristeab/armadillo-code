@@ -29,7 +29,7 @@ subview_elem2<eT,T1,T2>::~subview_elem2()
 
 
 template<typename eT, typename T1, typename T2>
-arma_inline
+inline
 subview_elem2<eT,T1,T2>::subview_elem2
   (
   const Mat<eT>&        in_m,
