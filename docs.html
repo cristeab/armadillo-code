@@ -271,6 +271,7 @@ Conrad Sanderson and Ryan Curtin.
 <table>
 <tbody>
 <tr><td><a href="#attributes">attributes</a></td><td>&nbsp;</td><td>.n_rows, .n_cols, .n_elem, .n_slices, ...</td></tr>
+<tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
 <tr><td><a href="#element_access">element&nbsp;access</a></td><td>&nbsp;</td><td>element/object access via (), [] and .at()</td></tr>
 <tr><td><a href="#element_initialisation">element&nbsp;initialisation</a></td><td>&nbsp;</td><td>set elements via initialiser lists</td></tr>
 <tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
@@ -281,6 +282,7 @@ Conrad Sanderson and Ryan Curtin.
 <tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
 <tr><td><a href="#fill">.fill</a></td><td>&nbsp;</td><td>set all elements to specified value</td></tr>
 <tr><td><a href="#imbue">.imbue</a></td><td>&nbsp;</td><td>imbue (fill) with values provided by functor or lambda function</td></tr>
+<tr><td><a href="#push_back">.push_back</a></td><td>&nbsp;</td><td>append elements to vectors</td></tr>
 <tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
 <tr><td><a href="#clean">.clean</a></td><td>&nbsp;</td><td>replace elements below a threshold with zeros</td></tr>
 <tr><td><a href="#replace_member">.replace</a></td><td>&nbsp;</td><td>replace specific elements with a new value</td></tr>
@@ -2716,6 +2718,7 @@ double y = v(0);
 <ul>
 <li><a href="#in_range">.in_range()</a></li>
 <li><a href="#element_initialisation">element initialisation</a></li>
+<li><a href="#push_back">.push_back()</a></li>
 <li><a href="#ind2sub">ind2sub()</a></li>
 <li><a href="#sub2ind">sub2ind()</a></li>
 <li><a href="#index_min_and_index_max_member">.index_min()&nbsp;/&nbsp;.index_max()</a></li>
@@ -2755,6 +2758,7 @@ mat A = { {1, 3, 5},
 See also:
 <ul>
 <li><a href="#element_access">element access</a></li>
+<li><a href="#push_back">.push_back()</a></li>
 <li><a href="#reshape_member">.reshape()</a></li>
 <li><a href="#print">.print()</a></li>
 <li><a href="#save_load_mat">saving &amp; loading matrices</a></li>
@@ -3168,6 +3172,7 @@ mat C(5, 6, fill::value(123.0));
 See also:
 <ul>
 <li><a href="#imbue">.imbue()</a></li>
+<li><a href="#push_back">.push_back()</a></li>
 <li><a href="#zeros_member">.zeros()</a></li>
 <li><a href="#ones_member">.ones()</a></li>
 <li><a href="#eye_member">.eye()</a></li>
@@ -3222,11 +3227,54 @@ A.imbue( [&amp;]() { return distr(engine); } );
 See also:
 <ul>
 <li><a href="#fill">.fill()</a></li>
+<li><a href="#push_back">.push_back()</a></li>
 <li><a href="#transform">.transform()</a></li>
 <li><a href="#element_access">element access</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Function_object">function object</a> at Wikipedia</li>
 <li><a href="https://en.wikipedia.org/wiki/C%2B%2B11#Lambda_functions_and_expressions">C++11 lambda functions</a> at Wikipedia</li>
 <li><a href="https://www.cprogramming.com/c++11/c++11-lambda-closures.html">lambda function</a> at cprogramming.com</li>
+</ul>
+</li>
+<br>
+</ul>
+
+<div class="pagebreak"></div><div class="noprint"><hr class="greyline"><br></div>
+<a name="push_back"></a>
+<b>.push_back(&nbsp;value&nbsp;)</b>
+<ul>
+<li>
+Member function of <i>Mat</i>, <i>Col</i>, <i>Row</i>
+</li>
+<br>
+<li>
+Append the given <i>value</i> to the end of the object,
+under the assumption of a column or row vector layout
+</li>
+<br>
+<li>
+<b>Caveat:</b> it is faster to directly set the elements via <a href="#element_access">element accessors</a>
+or <a href="#element_initialisation">braced initialiser lists</a>
+</li>
+<br>
+<li>
+Examples:
+<ul>
+<pre>
+vec v;
+
+v.push_back(1.23);
+v.push_back(4.56);
+v.push_back(7.89);
+</pre>
+</ul>
+</li>
+<br>
+<li>See also:
+<ul>
+<li><a href="#element_access">element accessors</a></li>
+<li><a href="#element_initialisation">element initialisation</a></li>
+<li><a href="#fill">.fill()</a></li>
+<li><a href="#imbue">.imbue()</a></li>
 </ul>
 </li>
 <br>
@@ -5825,6 +5873,7 @@ See also:
 <li><a href="#iterators_cube">iterators (cubes)</a></li>
 <li><a href="#iterators_spmat">iterators (sparse matrices)</a></li>
 <li><a href="#attributes">matrix and vector attributes</a></li>
+<li><a href="#push_back">.push_back()</a></li>
 <li><a href="#is_empty">.is_empty()</a></li>
 <li><a href="#reset">.reset()</a></li>
 </ul>
@@ -20720,6 +20769,14 @@ List of additions and changes for each version:
 
 
 
+<a name="version_154"></a>
+<li>Version 15.4:
+<ul>
+<li>added <a href="#push_back">.push_back()</a> for appending elements to vectors</li>
+<li>...</li>
+</ul>
+</li>
+<br>
 <a name="version_152"></a>
 <li>Version 15.2:
 <ul>
