@@ -64,6 +64,31 @@ subview_elem1<eT,T1>::inplace_op(const eT val)
         eT*   m_mem    = m_local.memptr();
   const uword m_n_elem = m_local.n_elem;
   
+  if(strip_op_find_default<T1>::do_op_find_default)
+    {
+    const strip_op_find_default<T1> strip(a.get_ref());
+    
+    constexpr bool has_sv = strip_op_find_default<T1>::stored_type::has_subview;
+    
+    if( (has_sv == false) || ((has_sv == true) && (strip.M.is_alias(m_local) == false)) )
+      {
+      if(has_sv == false)  { arma_debug_print("op_find_default optimisation; has_sv = false"); }
+      if(has_sv == true )  { arma_debug_print("op_find_default optimisation; has_sv = true" ); }
+      
+      bool mi_bad = false;
+      
+      if(is_same_type<op_type, op_internal_equ  >::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { m_mem[mi] =  val; } else { mi_bad = true; } }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_plus >::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { m_mem[mi] += val; } else { mi_bad = true; } }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_minus>::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { m_mem[mi] -= val; } else { mi_bad = true; } }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_schur>::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { m_mem[mi] *= val; } else { mi_bad = true; } }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_div  >::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { m_mem[mi] /= val; } else { mi_bad = true; } }; op_find_aux::apply(modifier, strip.M); }
+      
+      arma_conform_check_bounds( mi_bad, "Mat::elem(): index out of bounds" );
+      
+      return;
+      }
+    }
+  
   const unwrap_check_mixed<T1> U(a.get_ref(), m_local);
   const umat& aa = U.M;
   
@@ -140,6 +165,35 @@ subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& expr)
   
   const eT*   X_mem    = U2.M.memptr();
   const uword X_n_elem = U2.M.n_elem;
+  
+  if(strip_op_find_default<T1>::do_op_find_default)
+    {
+    const strip_op_find_default<T1> strip(a.get_ref());
+    
+    constexpr bool has_sv = strip_op_find_default<T1>::stored_type::has_subview;
+    
+    if( (has_sv == false) || ((has_sv == true) && (strip.M.is_alias(m_local) == false)) )
+      {
+      if(has_sv == false)  { arma_debug_print("op_find_default optimisation; has_sv = false"); }
+      if(has_sv == true )  { arma_debug_print("op_find_default optimisation; has_sv = true" ); }
+      
+      bool mi_bad = false;
+      
+      uword Xi = 0;
+      
+      if(is_same_type<op_type, op_internal_equ  >::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { if(Xi < X_n_elem) { m_mem[mi] =  X_mem[Xi]; } } else { mi_bad = true; } ++Xi; }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_plus >::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { if(Xi < X_n_elem) { m_mem[mi] += X_mem[Xi]; } } else { mi_bad = true; } ++Xi; }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_minus>::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { if(Xi < X_n_elem) { m_mem[mi] -= X_mem[Xi]; } } else { mi_bad = true; } ++Xi; }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_schur>::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { if(Xi < X_n_elem) { m_mem[mi] *= X_mem[Xi]; } } else { mi_bad = true; } ++Xi; }; op_find_aux::apply(modifier, strip.M); }
+      if(is_same_type<op_type, op_internal_div  >::yes)  { auto modifier = [&](const uword mi) { if(mi < m_n_elem) { if(Xi < X_n_elem) { m_mem[mi] /= X_mem[Xi]; } } else { mi_bad = true; } ++Xi; }; op_find_aux::apply(modifier, strip.M); }
+      
+      arma_conform_check_bounds( mi_bad, "Mat::elem(): index out of bounds" );
+      
+      arma_conform_check( (Xi != X_n_elem), "Mat::elem(): size mismatch" );
+      
+      return;
+      }
+    }
   
   const unwrap_check_mixed<T1> U(a.get_ref(), m_local);
   const umat& aa = U.M;
@@ -598,6 +652,31 @@ subview_elem1<eT,T1>::extract_noalias(Mat<eT>& out, const subview_elem1<eT,T1>& 
   
   const eT*   m_mem    = in.m.memptr();
   const uword m_n_elem = in.m.n_elem;
+  
+  if(strip_op_find_default<T1>::do_op_find_default)
+    {
+    arma_debug_print("op_find_default optimisation");
+    
+    const strip_op_find_default<T1> strip(in.a.get_ref());
+    
+    Mat<eT> tmp(m_n_elem, 1, arma_nozeros_indicator());  // worst-case scenario
+    
+    eT* tmp_mem = tmp.memptr();
+    
+    uword count = 0;
+    
+    bool mi_bad = false;
+    
+    auto element_extractor = [&](const uword mi) { if((mi < m_n_elem) && (count < m_n_elem)) { tmp_mem[count] = m_mem[mi]; ++count; } else { mi_bad = true; } };
+    
+    op_find_aux::apply(element_extractor, strip.M);
+    
+    arma_conform_check_bounds( mi_bad, "Mat::elem(): index out of bounds" );
+    
+    out.steal_mem_col(tmp, count);
+    
+    return;
+    }
   
   const quasi_unwrap<T1> U(in.a.get_ref());
   const umat& aa = U.M;
