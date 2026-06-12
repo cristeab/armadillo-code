@@ -64,8 +64,8 @@ subview_elem1<eT,T1>::inplace_op(const eT val)
         eT*   m_mem    = m_local.memptr();
   const uword m_n_elem = m_local.n_elem;
   
-  const unwrap_check_mixed<T1> tmp(a.get_ref(), m_local);
-  const umat& aa = tmp.M;
+  const unwrap_check_mixed<T1> U(a.get_ref(), m_local);
+  const umat& aa = U.M;
   
   if(resolves_to_vector<T1>::no)
     {
@@ -119,8 +119,8 @@ subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& x)
         eT*   m_mem    = m_local.memptr();
   const uword m_n_elem = m_local.n_elem;
   
-  const unwrap_check_mixed<T1> aa_tmp(a.get_ref(), m_local);
-  const umat& aa = aa_tmp.M;
+  const unwrap_check_mixed<T1> U(a.get_ref(), m_local);
+  const umat& aa = U.M;
   
   if(resolves_to_vector<T1>::no)
     {
@@ -256,8 +256,8 @@ subview_elem1<eT,T1>::replace(const eT old_val, const eT new_val)
         eT*   m_mem    = m_local.memptr();
   const uword m_n_elem = m_local.n_elem;
   
-  const unwrap_check_mixed<T1> tmp(a.get_ref(), m_local);
-  const umat& aa = tmp.M;
+  const unwrap_check_mixed<T1> U(a.get_ref(), m_local);
+  const umat& aa = U.M;
   
   if(resolves_to_vector<T1>::no)
     {
@@ -606,8 +606,8 @@ subview_elem1<eT,T1>::extract_noalias(Mat<eT>& out, const subview_elem1<eT,T1>& 
   {
   arma_debug_sigprint();
   
-  const quasi_unwrap<T1> tmp1(in.a.get_ref());
-  const umat& aa = tmp1.M;
+  const quasi_unwrap<T1> U(in.a.get_ref());
+  const umat& aa = U.M;
   
   if(resolves_to_vector<T1>::no)
     {
@@ -655,8 +655,8 @@ subview_elem1<eT,T1>::extract(Mat<eT>& actual_out, const subview_elem1<eT,T1>& i
   {
   arma_debug_sigprint();
   
-  const unwrap_check_mixed<T1> tmp1(in.a.get_ref(), actual_out);
-  const umat& aa = tmp1.M;
+  const unwrap_check_mixed<T1> U(in.a.get_ref(), actual_out);
+  const umat& aa = U.M;
   
   if(resolves_to_vector<T1>::no)
     {
