@@ -51,8 +51,8 @@ class subview_elem1 : public Base< eT, subview_elem1<eT,T1> >
   inline ~subview_elem1();
   inline  subview_elem1() = delete;
   
-  template<typename op_type>              inline void inplace_op(const eT           val);
-  template<typename op_type, typename T2> inline void inplace_op(const Base<eT,T2>& x  );
+  template<typename op_type>              inline void inplace_op(const eT           val );
+  template<typename op_type, typename T2> inline void inplace_op(const Base<eT,T2>& expr);
   
   arma_inline const Op<subview_elem1<eT,T1>,op_htrans>  t() const;
   arma_inline const Op<subview_elem1<eT,T1>,op_htrans> ht() const;
