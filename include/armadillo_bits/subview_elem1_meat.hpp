@@ -133,6 +133,14 @@ subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& expr)
         eT*   m_mem    = m_local.memptr();
   const uword m_n_elem = m_local.n_elem;
   
+  typedef typename quasi_unwrap<T2>::stored_type U1_M_type;
+  
+  const quasi_unwrap<T2       > U1(expr.get_ref());
+  const unwrap_check<U1_M_type> U2(U1.M, U1.is_alias(m_local));
+  
+  const eT*   X_mem    = U2.M.memptr();
+  const uword X_n_elem = U2.M.n_elem;
+  
   const unwrap_check_mixed<T1> U(a.get_ref(), m_local);
   const umat& aa = U.M;
   
@@ -143,14 +151,6 @@ subview_elem1<eT,T1>::inplace_op(const Base<eT,T2>& expr)
   
   const uword* aa_mem    = aa.memptr();
   const uword  aa_n_elem = aa.n_elem;
-  
-  typedef typename quasi_unwrap<T2>::stored_type U1_M_type;
-  
-  const quasi_unwrap<T2       > U1(expr.get_ref());
-  const unwrap_check<U1_M_type> U2(U1.M, U1.is_alias(m_local));
-  
-  const eT*   X_mem    = U2.M.memptr();
-  const uword X_n_elem = U2.M.n_elem;
   
   arma_conform_check( (aa_n_elem != X_n_elem), "Mat::elem(): size mismatch" );
   
@@ -596,6 +596,9 @@ subview_elem1<eT,T1>::extract_noalias(Mat<eT>& out, const subview_elem1<eT,T1>& 
   {
   arma_debug_sigprint();
   
+  const eT*   m_mem    = in.m.memptr();
+  const uword m_n_elem = in.m.n_elem;
+  
   const quasi_unwrap<T1> U(in.a.get_ref());
   const umat& aa = U.M;
   
@@ -606,9 +609,6 @@ subview_elem1<eT,T1>::extract_noalias(Mat<eT>& out, const subview_elem1<eT,T1>& 
   
   const uword* aa_mem    = aa.memptr();
   const uword  aa_n_elem = aa.n_elem;
-  
-  const eT*   m_mem    = in.m.memptr();
-  const uword m_n_elem = in.m.n_elem;
   
   out.set_size(aa_n_elem, 1);
   
