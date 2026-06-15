@@ -10113,7 +10113,7 @@ Mat<eT>::vec_push_back(const eT val, const arma_vec_mode_indicator<vec_mode>&)
       {
       // condition: old_n_elem == arma_config::mat_prealloc
       
-      const uword new_n_alloc = arma_config::mat_prealloc + (std::max)(uword(32), uword(arma_config::mat_prealloc/2));
+      const uword new_n_alloc = (std::max)(uword(64), uword(arma_config::mat_prealloc + arma_config::mat_prealloc/2));
       
       arma_debug_print( arma_str::format("acquiring new memory; new_n_alloc: %u") % new_n_alloc );
       
@@ -10153,7 +10153,7 @@ Mat<eT>::vec_push_back(const eT val, const arma_vec_mode_indicator<vec_mode>&)
       {
       // condition: n_alloc < new_n_elem
       
-      const uword new_n_alloc = n_alloc + (std::max)(uword(32), uword(n_alloc/2));
+      const uword new_n_alloc = (std::max)(uword(256), uword(n_alloc + n_alloc/2));
       
       arma_debug_print( arma_str::format("acquiring new memory; new_n_alloc: %u") % new_n_alloc );
       
