@@ -803,32 +803,42 @@ Cube<eT>::Cube(eT* aux_mem, const uword aux_n_rows, const uword aux_n_cols, cons
   
   arma_ignore(prealloc_mat);  // kept only for compatibility with old user code
   
-  if(copy_aux_mem)
+  if(n_elem == 0)
     {
-    init_cold();
+    access::rw(mem_state) = 0;
+    access::rw(mem      ) = nullptr;
     
-    if(aux_mem == nullptr)
-      {
-      arrayops::fill_zeros(memptr(), n_elem);
-      }
-    else
-      {
-      arrayops::copy( memptr(), aux_mem, n_elem );
-      }
+    create_mat();
     }
   else
     {
-    if(aux_mem == nullptr)
+    if(copy_aux_mem)
       {
-      access::rw(mem_state) = 0;
-      
       init_cold();
       
-      arrayops::fill_zeros(memptr(), n_elem);
+      if(aux_mem == nullptr)
+        {
+        arrayops::fill_zeros(memptr(), n_elem);
+        }
+      else
+        {
+        arrayops::copy( memptr(), aux_mem, n_elem );
+        }
       }
     else
       {
-      create_mat();
+      if(aux_mem == nullptr)
+        {
+        access::rw(mem_state) = 0;
+        
+        init_cold();
+        
+        arrayops::fill_zeros(memptr(), n_elem);
+        }
+      else
+        {
+        create_mat();
+        }
       }
     }
   }

@@ -1365,27 +1365,35 @@ Mat<eT>::Mat(eT* aux_mem, const uword aux_n_rows, const uword aux_n_cols, const 
   {
   arma_debug_sigprint_this(this);
   
-  if(copy_aux_mem)
-    {
-    init_cold();
-    
-    if(aux_mem == nullptr)
-      {
-      arrayops::fill_zeros(memptr(), n_elem);
-      }
-    else
-      {
-      arrayops::copy( memptr(), aux_mem, n_elem );
-      }
-    }
-  else
-  if(aux_mem == nullptr)
+  if(n_elem == 0)
     {
     access::rw(mem_state) = 0;
-    
-    init_cold();
-    
-    arrayops::fill_zeros(memptr(), n_elem);
+    access::rw(mem      ) = nullptr;
+    }
+  else
+    {
+    if(copy_aux_mem)
+      {
+      init_cold();
+      
+      if(aux_mem == nullptr)
+        {
+        arrayops::fill_zeros(memptr(), n_elem);
+        }
+      else
+        {
+        arrayops::copy( memptr(), aux_mem, n_elem );
+        }
+      }
+    else
+    if(aux_mem == nullptr)
+      {
+      access::rw(mem_state) = 0;
+      
+      init_cold();
+      
+      arrayops::fill_zeros(memptr(), n_elem);
+      }
     }
   }
 
