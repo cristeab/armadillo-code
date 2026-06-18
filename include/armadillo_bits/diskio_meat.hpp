@@ -402,7 +402,7 @@ diskio::gen_tmp_name(const std::string& x)
   const std::size_t junk = local_distr(local_engine);  // ignore first random number
   arma_ignore(junk);
   
-  for(std::size_t i=0; i < suffix2_length; ++i, ++count)  { out[count] = charlist[ local_distr(local_engine)]; }
+  for(std::size_t i=0; i < suffix2_length; ++i, ++count)  { out[count] = charlist[ local_distr(local_engine) ]; }
   
   return out;
   }
