@@ -100,4 +100,19 @@ op_repelem::apply(Mat<typename T1::elem_type>& out, const Op<T1,op_repelem>& in)
 
 
 
+template<typename T1>
+inline
+void
+op_repelem::apply(Mat_noalias<typename T1::elem_type>& out, const Op<T1,op_repelem>& in)
+  {
+  arma_debug_sigprint();
+  
+  const uword copies_per_row = in.aux_uword_a;
+  const uword copies_per_col = in.aux_uword_b;
+  
+  op_repelem::apply_noalias(out, in.m, copies_per_row, copies_per_col);
+  }
+
+
+
 //! @}
