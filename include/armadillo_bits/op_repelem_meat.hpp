@@ -110,7 +110,9 @@ op_repelem::apply(Mat_noalias<typename T1::elem_type>& out, const Op<T1,op_repel
   const uword copies_per_row = in.aux_uword_a;
   const uword copies_per_col = in.aux_uword_b;
   
-  op_repelem::apply_noalias(out, in.m, copies_per_row, copies_per_col);
+  const quasi_unwrap<T1> U(in.m);
+  
+  op_repelem::apply_noalias(out, U.M, copies_per_row, copies_per_col);
   }
 
 
