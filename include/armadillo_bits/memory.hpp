@@ -32,8 +32,8 @@ struct memory
 
 
 
-// NOTE: arma_inline is used as a partial workaround for bugs in GCC 15
-// NOTE: (false positive warnings from -Wmismatched-new-delete and -Wmaybe-uninitialized)
+// NOTE: arma_inline is used as a partial workaround for bugs in GCC 15:
+// NOTE: false positive warnings from -Wmismatched-new-delete and -Wmaybe-uninitialized
 template<typename eT>
 arma_inline
 eT*
