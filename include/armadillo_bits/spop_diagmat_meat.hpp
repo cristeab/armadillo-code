@@ -396,7 +396,9 @@ spop_diagmat2::apply(SpMat_noalias<typename T1::elem_type>& out, const SpOp<T1, 
   const uword row_offset = in.aux_uword_a;
   const uword col_offset = in.aux_uword_b;
   
-  spop_diagmat2::apply_noalias(out, in.m, row_offset, col_offset);
+  const unwrap_spmat<T1> U(in.m);
+  
+  spop_diagmat2::apply_noalias(out, U.M, row_offset, col_offset);
   }
 
 
