@@ -14240,6 +14240,7 @@ If a rank deficient system is detected and the <code>solve_opts::no_approx</code
 <ul>
 <li>using <code>solve_opts::fast</code> will speed up finding the solution, but for poorly conditioned systems the solution may have lower quality</li>
 <li>not all sympd matrices are automatically detected; to directly indicate that matrix <i>A</i> is likely sympd, use <code>solve_opts::likely_sympd</code></li>
+<li>if the matrix is known to be symmetric but not positive definite, use <code>solve_opts::force_sym</code> to speed up finding the solution</li>
 <li>using <code>solve_opts::force_approx</code> is only advised if the system is known to be rank deficient; the approximate solver is considerably slower</li>
 </ul>
 </li>
