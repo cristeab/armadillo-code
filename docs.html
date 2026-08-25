@@ -14181,7 +14181,7 @@ See also:
 similar functionality to the \ operator in Matlab/Octave, ie. <i>X&nbsp;=&nbsp;A&thinsp;\&thinsp;B</i>
 </li>
 <br>
-<li><i>A</i> can be square sized (critically determined system), or non-square (under/over-determined system); <i>A</i> can be rank deficient
+<li><i>A</i> can be square sized (critically determined system), or non-square (under/over-determined system); <i>A</i> can be rank deficient or poorly conditioned
 </li>
 <br>
 <li>
@@ -14214,7 +14214,7 @@ the solution can be computed faster by explicitly indicating that <i>A</i> is tr
 <tr><td><code>solve_opts::equilibrate</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>equilibrate the system before solving &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::likely_sympd</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>indicate that matrix <i>A</i> is likely symmetric/hermitian positive definite (sympd)</td></tr>
 <tr><td><code>solve_opts::allow_ugly</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>keep solutions of systems that are singular to working precision (low rcond)</td></tr>
-<tr><td><code>solve_opts::no_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not find approximate solutions for rank deficient / low rcond systems</td></tr>
+<tr><td><code>solve_opts::no_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not find approximate solutions for rank deficient / poorly conditioned systems</td></tr>
 <!--
 <tr><td><code>solve_opts::no_band</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not use specialised solver for band matrices or diagonal matrices</td></tr>
 <tr><td><code>solve_opts::no_trimat</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not use specialised solver for triangular matrices</td></tr>
@@ -14229,7 +14229,7 @@ the above settings can be combined using the <code>+</code> operator; for exampl
 </li>
 <br>
 <li>
-If a rank deficient (or low rcond) system is detected and the <code>solve_opts::no_approx</code> option is <b>not</b> enabled, a warning is emitted and an approximate solution is attempted;
+If a rank deficient (or poorly conditioned) system is detected and the <code>solve_opts::no_approx</code> option is <b>not</b> enabled, a warning is emitted and an approximate (minimum-norm) solution is attempted;
 <br>since Armadillo 10.4, this warning can be disabled by setting <a href="#config_hpp">ARMA_WARN_LEVEL</a> to 1 before including the armadillo header:
 <br><code>#define ARMA_WARN_LEVEL 1</code>
 <br><code>#include&nbsp;&lt;armadillo&gt;</code>
@@ -14241,7 +14241,7 @@ If a rank deficient (or low rcond) system is detected and the <code>solve_opts::
 <li>using <code>solve_opts::fast</code> may result in lower quality solutions for poorly conditioned systems</li>
 <li>not all sympd matrices are automatically detected; to directly indicate that matrix <i>A</i> is sympd, use <code>solve_opts::likely_sympd</code></li>
 <li>if matrix <i>A</i> is known to be symmetric but not positive definite, use <code>solve_opts::force_sym</code> to find the solution faster</li>
-<li>using <code>solve_opts::force_approx</code> is only advised if the system is known to be rank deficient or have low rcond; the approximate solver is computationally expensive</li>
+<li>using <code>solve_opts::force_approx</code> is only advised if the system is known to be poorly conditioned or rank deficient; the approximate solver is computationally expensive</li>
 </ul>
 </li>
 <br>
