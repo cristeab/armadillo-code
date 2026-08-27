@@ -14213,6 +14213,7 @@ the solution can be computed faster by explicitly indicating that <i>A</i> is tr
 <tr><td><code>solve_opts::refine</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>apply iterative refinement to improve solution quality &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::equilibrate</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>equilibrate the system before solving &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::likely_sympd</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>indicate that matrix <i>A</i> is likely symmetric/hermitian positive definite (sympd)</td></tr>
+<!-- <tr><td><code>solve_opts::scale_thresh</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>scale the rcond threshold by matrix size (used for detecting poorly conditioned systems)</td></tr> -->
 <tr><td><code>solve_opts::allow_ugly</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>keep solutions of systems that are singular to working precision (low rcond)</td></tr>
 <tr><td><code>solve_opts::no_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not find approximate solutions for rank deficient / poorly conditioned systems</td></tr>
 <!--
@@ -14241,6 +14242,8 @@ If a rank deficient (or poorly conditioned) system is detected and the <code>sol
 <li>using <code>solve_opts::fast</code> may result in lower quality solutions for poorly conditioned systems</li>
 <li>not all sympd matrices are automatically detected; to directly indicate that matrix <i>A</i> is sympd, use <code>solve_opts::likely_sympd</code></li>
 <li>if matrix <i>A</i> is known to be symmetric but not positive definite, use <code>solve_opts::force_sym</code> to find the solution faster</li>
+<!-- <li>for detecting poorly conditioned systems, the default rcond threshold is machine epsilon (<a href="#constants">datum::eps</a>)</li> -->
+<!-- <li>the <code>solve_opts::scale_thresh</code> option changes the rcond threshold to <i>max(A.n_rows, A.n_cols)&thinsp;&middot;&thinsp;datum::eps</i></li> -->
 <li>using <code>solve_opts::force_approx</code> is only advised if the system is known to be poorly conditioned or rank deficient; the approximate solver is computationally expensive</li>
 </ul>
 </li>
@@ -18444,6 +18447,7 @@ See also:
 <li><a href="#is_finite">.is_finite()</a></li>
 <li><a href="#fill">.fill()</a></li>
 <li><a href="https://en.wikipedia.org/wiki/NaN">NaN</a> in Wikipedia</li>
+<li><a href="https://en.wikipedia.org/wiki/Machine_epsilon">Machine epsilon</a> in Wikipedia</li>
 <li><a href="https://en.wikipedia.org/wiki/Physical_constant">physical constant</a> in Wikipedia</li>
 <li><a href="https://en.wikipedia.org/wiki/Turn_(angle)">replacement of 2&pi; with &tau;</a> in Wikipedia</li>
 <li><a href="https://tauday.com/tau-manifesto">The Tau Manifesto</a> by Michael Hartl</li>
