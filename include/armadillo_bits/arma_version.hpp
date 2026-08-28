@@ -22,9 +22,9 @@
 
 
 #define ARMA_VERSION_MAJOR 15
-#define ARMA_VERSION_MINOR 4
-#define ARMA_VERSION_PATCH 2
-#define ARMA_VERSION_NAME  "Medium Roast Agave"
+#define ARMA_VERSION_MINOR 5
+#define ARMA_VERSION_PATCH 90
+#define ARMA_VERSION_NAME  "experimental"
 
 
 
