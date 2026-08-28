@@ -11193,16 +11193,16 @@ See also:
 
 <div class="pagebreak"></div><div class="noprint"><hr class="greyline"><br></div>
 <a name="permute"></a>
-<b>permute( Q, dims )</b>
+<b>permute( Q, order )</b>
 <ul>
 <li>Rearrange the dimensions of cube <i>Q</i> (generalised transpose)</li>
 <br>
 <li>
-Parameter <i>dims</i> specifies the new order of the dimensions; it must have the type <code><a href="#Col">uvec</a></code>
+Parameter <i>order</i> specifies the new order of the dimensions; it must have the type <code><a href="#Col">uvec</a></code>
 </li>
 <br>
 <li>
-Parameter <i>dims</i> must be a permutation of {0, 1, 2}; dimension identifiers start at 0; each dimension identifier can appear only once
+Parameter <i>order</i> must be a permutation of {0,&thinsp;1,&thinsp;2}; dimension identifiers start at 0; each dimension identifier must appear only once
 </li>
 <br>
 <li>

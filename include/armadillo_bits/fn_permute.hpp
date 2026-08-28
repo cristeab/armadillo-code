@@ -25,7 +25,7 @@ template<typename T1, typename T2>
 arma_warn_unused
 inline
 Cube<typename T1::elem_type>
-permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& dims_expr)
+permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& order_expr)
   {
   arma_debug_sigprint();
   
@@ -34,14 +34,14 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   const unwrap_cube<T1> UA(expr.get_ref());
   const Cube<eT>&   X = UA.M;
   
-  const plain_unwrap<T2>   UB(dims_expr.get_ref());
-  const Mat<uword>& dims = UB.M;
+  const plain_unwrap<T2>    UB(order_expr.get_ref());
+  const Mat<uword>& order = UB.M;
   
-  arma_conform_check( (dims.n_elem != 3), "permute(): vector 'dims' must have exactly 3 elements" );
+  arma_conform_check( (order.n_elem != 3), "permute(): vector 'order' must have exactly 3 elements" );
   
-  const uword d0 = dims[0];
-  const uword d1 = dims[1];
-  const uword d2 = dims[2];
+  const uword d0 = order[0];
+  const uword d1 = order[1];
+  const uword d2 = order[2];
   
   podarray<uword> dim_used(3);
   
@@ -49,13 +49,13 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   dim_used[1] = 0;
   dim_used[2] = 0;
   
-  bool dims_ok = true;
+  bool order_ok = true;
   
-  if( (d0 > 2) || (dim_used[d0] != 0) )  { dims_ok = false; } else { dim_used[d0] = 1; }; 
-  if( (d1 > 2) || (dim_used[d1] != 0) )  { dims_ok = false; } else { dim_used[d1] = 1; }; 
-  if( (d2 > 2) || (dim_used[d2] != 0) )  { dims_ok = false; } else { dim_used[d2] = 1; }; 
+  if( (d0 > 2) || (dim_used[d0] != 0) )  { order_ok = false; } else { dim_used[d0] = 1; }; 
+  if( (d1 > 2) || (dim_used[d1] != 0) )  { order_ok = false; } else { dim_used[d1] = 1; }; 
+  if( (d2 > 2) || (dim_used[d2] != 0) )  { order_ok = false; } else { dim_used[d2] = 1; }; 
   
-  arma_check( (dims_ok == false), "permute(): vector 'dims' must be a permutation of {0, 1, 2}" );
+  arma_check( (order_ok == false), "permute(): vector 'order' must be a permutation of {0, 1, 2}" );
   
   const uword X_nr = X.n_rows;
   const uword X_nc = X.n_cols;
@@ -71,25 +71,25 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   // (a) sequential read and sequential write
   // (b) sequential read and scattered  write
   
-  // dims = {0,1,2} -> identity
-  // dims = {0,2,1} -> swap columns/slices
-  // dims = {1,0,2} -> transpose each slice
-  // dims = {1,2,0} -> cyclic permutation
-  // dims = {2,0,1} -> cyclic permutation
-  // dims = {2,1,0} -> reverse/transpose-style permutation
+  // order = {0,1,2} -> identity
+  // order = {0,2,1} -> swap columns/slices
+  // order = {1,0,2} -> transpose each slice
+  // order = {1,2,0} -> cyclic permutation
+  // order = {2,0,1} -> cyclic permutation
+  // order = {2,1,0} -> reverse/transpose-style permutation
   
   if(Y.is_empty() == false)
     {
     if( (d0 == 0) && (d1 == 1) && (d2 == 2) )
       {
-      arma_debug_print("dims = {0,1,2}");
+      arma_debug_print("order = {0,1,2}");
       
       Y = X;
       }
     else
     if( (d0 == 0) && (d1 == 2) && (d2 == 1) )
       {
-      arma_debug_print("dims = {0,2,1}");
+      arma_debug_print("order = {0,2,1}");
       
       // for(uword s=0; s < X_ns; ++s)
       // for(uword c=0; c < X_nc; ++c)
@@ -112,7 +112,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
     else
     if( (d0 == 1) && (d1 == 0) && (d2 == 2) )
       {
-      arma_debug_print("dims = {1,0,2}");
+      arma_debug_print("order = {1,0,2}");
       
       // for(uword s=0; s < X_ns; ++s)
       //   {
@@ -130,7 +130,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
     else
     if( (d0 == 1) && (d1 == 2) && (d2 == 0) )
       {
-      arma_debug_print("dims = {1,2,0}");
+      arma_debug_print("order = {1,2,0}");
       
       for(uword s=0; s < X_ns; ++s)
       for(uword c=0; c < X_nc; ++c)
@@ -144,7 +144,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
     else
     if( (d0 == 2) && (d1 == 0) && (d2 == 1) )
       {
-      arma_debug_print("dims = {2,0,1}");
+      arma_debug_print("order = {2,0,1}");
       
       for(uword s=0; s < X_ns; ++s)
       for(uword c=0; c < X_nc; ++c)
@@ -158,7 +158,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
     else
     if( (d0 == 2) && (d1 == 1) && (d2 == 0) )
       {
-      arma_debug_print("dims = {2,1,0}");
+      arma_debug_print("order = {2,1,0}");
       
       for(uword s=0; s < X_ns; ++s)
       for(uword c=0; c < X_nc; ++c)
