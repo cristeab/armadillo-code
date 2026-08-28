@@ -14213,7 +14213,7 @@ the solution can be computed faster by explicitly indicating that <i>A</i> is tr
 <tr><td><code>solve_opts::refine</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>apply iterative refinement to improve solution quality &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::equilibrate</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>equilibrate the system before solving &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::likely_sympd</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>indicate that matrix <i>A</i> is likely symmetric/hermitian positive definite (sympd)</td></tr>
-<tr><td><code>solve_opts::scaled_eps</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>scale machine epsilon by matrix size (used for detecting poorly conditioned systems)</td></tr>
+<tr><td><code>solve_opts::scaled_eps</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>scale machine epsilon by matrix size (threshold for detecting poorly conditioned systems)</td></tr>
 <tr><td><code>solve_opts::allow_ugly</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>keep solutions of systems that are singular to working precision (low rcond)</td></tr>
 <tr><td><code>solve_opts::no_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not find approximate solutions for rank deficient / poorly conditioned systems</td></tr>
 <!--
