@@ -21,18 +21,21 @@
 
 
 
-template<typename T1>
+template<typename T1, typename T2>
 arma_warn_unused
 inline
 Cube<typename T1::elem_type>
-permute(const BaseCube<typename T1::elem_type, T1>& expr, const uvec& dims)
+permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& dims_expr)
   {
   arma_debug_sigprint();
   
   typedef typename T1::elem_type eT;
   
-  const unwrap_cube<T1> U(expr.get_ref());
-  const Cube<eT>&   X = U.M;
+  const unwrap_cube<T1> UA(expr.get_ref());
+  const Cube<eT>&   X = UA.M;
+  
+  const plain_unwrap<T2>   UB(dims_expr.get_ref());
+  const Mat<uword>& dims = UB.M;
   
   arma_conform_check( (dims.n_elem != 3), "permute(): vector 'dims' must have exactly 3 elements" );
   
