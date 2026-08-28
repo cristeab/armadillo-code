@@ -43,17 +43,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   const uword d1 = order[1];
   const uword d2 = order[2];
   
-  podarray<uword> dim_used(3);
-  
-  dim_used[0] = 0;
-  dim_used[1] = 0;
-  dim_used[2] = 0;
-  
-  bool order_ok = true;
-  
-  if( (d0 > 2) || (dim_used[d0] != 0) )  { order_ok = false; } else { dim_used[d0] = 1; }; 
-  if( (d1 > 2) || (dim_used[d1] != 0) )  { order_ok = false; } else { dim_used[d1] = 1; }; 
-  if( (d2 > 2) || (dim_used[d2] != 0) )  { order_ok = false; } else { dim_used[d2] = 1; }; 
+  const bool order_ok = (d0 <= 2) && (d1 <= 2) && (d2 <= 2) && (d0 != d1) && (d0 != d2) && (d1 != d2);
   
   arma_check( (order_ok == false), "permute(): vector 'order' must be a permutation of {0, 1, 2}" );
   
