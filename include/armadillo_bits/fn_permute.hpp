@@ -43,7 +43,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   const uword d1 = order[1];
   const uword d2 = order[2];
   
-  const bool order_ok = (d0 <= 2) && (d1 <= 2) && (d2 <= 2) && (d0 != d1) && (d0 != d2) && (d1 != d2);
+  const bool order_ok = (d0 <= uword(2)) && (d1 <= uword(2)) && (d2 <= uword(2)) && (d0 != d1) && (d0 != d2) && (d1 != d2);
   
   arma_check( (order_ok == false), "permute(): vector 'order' must be a permutation of {0, 1, 2}" );
   
@@ -51,15 +51,11 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   const uword X_nc = X.n_cols;
   const uword X_ns = X.n_slices;
 
-  const uword Y_nr = (d0 == 0) ? X_nr : ((d0 == 1) ? X_nc : X_ns);
-  const uword Y_nc = (d1 == 0) ? X_nr : ((d1 == 1) ? X_nc : X_ns);
-  const uword Y_ns = (d2 == 0) ? X_nr : ((d2 == 1) ? X_nc : X_ns);
+  const uword Y_nr = (d0 == uword(0)) ? X_nr : ((d0 == uword(1)) ? X_nc : X_ns);
+  const uword Y_nc = (d1 == uword(0)) ? X_nr : ((d1 == uword(1)) ? X_nc : X_ns);
+  const uword Y_ns = (d2 == uword(0)) ? X_nr : ((d2 == uword(1)) ? X_nc : X_ns);
   
   Cube<eT> Y(Y_nr, Y_nc, Y_ns, arma_nozeros_indicator());
-  
-  // read/write preferences:
-  // (a) sequential read and sequential write
-  // (b) sequential read and scattered  write
   
   // order = {0,1,2} -> identity
   // order = {0,2,1} -> swap columns/slices
@@ -70,14 +66,14 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
   
   if(Y.is_empty() == false)
     {
-    if( (d0 == 0) && (d1 == 1) && (d2 == 2) )
+    if( (d0 == uword(0)) && (d1 == uword(1)) && (d2 == uword(2)) )
       {
       arma_debug_print("order = {0,1,2}");
       
       Y = X;
       }
     else
-    if( (d0 == 0) && (d1 == 2) && (d2 == 1) )
+    if( (d0 == uword(0)) && (d1 == uword(2)) && (d2 == uword(1)) )
       {
       arma_debug_print("order = {0,2,1}");
       
@@ -100,7 +96,7 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
         }
       }
     else
-    if( (d0 == 1) && (d1 == 0) && (d2 == 2) )
+    if( (d0 == uword(1)) && (d1 == uword(0)) && (d2 == uword(2)) )
       {
       arma_debug_print("order = {1,0,2}");
       
@@ -118,44 +114,44 @@ permute(const BaseCube<typename T1::elem_type, T1>& expr, const Base<uword,T2>& 
         }
       }
     else
-    if( (d0 == 1) && (d1 == 2) && (d2 == 0) )
+    if( (d0 == uword(1)) && (d1 == uword(2)) && (d2 == uword(0)) )
       {
       arma_debug_print("order = {1,2,0}");
+      
+      // better-than-nothing implementation
       
       for(uword s=0; s < X_ns; ++s)
       for(uword c=0; c < X_nc; ++c)
       for(uword r=0; r < X_nr; ++r)
         {
-        // better-than-nothing implementation
-        
         Y.at(c, s, r) = X.at(r, c, s);
         }
       }
     else
-    if( (d0 == 2) && (d1 == 0) && (d2 == 1) )
+    if( (d0 == uword(2)) && (d1 == uword(0)) && (d2 == uword(1)) )
       {
       arma_debug_print("order = {2,0,1}");
+      
+      // better-than-nothing implementation
       
       for(uword s=0; s < X_ns; ++s)
       for(uword c=0; c < X_nc; ++c)
       for(uword r=0; r < X_nr; ++r)
         {
-        // better-than-nothing implementation
-        
         Y.at(s, r, c) = X.at(r, c, s);
         }
       }
     else
-    if( (d0 == 2) && (d1 == 1) && (d2 == 0) )
+    if( (d0 == uword(2)) && (d1 == uword(1)) && (d2 == uword(0)) )
       {
       arma_debug_print("order = {2,1,0}");
+      
+      // better-than-nothing implementation
       
       for(uword s=0; s < X_ns; ++s)
       for(uword c=0; c < X_nc; ++c)
       for(uword r=0; r < X_nr; ++r)
         {
-        // better-than-nothing implementation
-        
         Y.at(s, c, r) = X.at(r, c, s);
         }
       }
