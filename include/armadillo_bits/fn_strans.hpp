@@ -73,33 +73,12 @@ inline
 const OpCube<T1, op_strans>
 strans
   (
-  const BaseCube<typename T1::elem_type, T1>& expr,
-  const typename arma_cx_only<typename T1::elem_type>::result* junk = nullptr
+  const BaseCube<typename T1::elem_type, T1>& expr
   )
   {
   arma_debug_sigprint();
-  arma_ignore(junk);
   
   return OpCube<T1, op_strans>(expr.get_ref());
-  }
-
-
-
-// NOTE: for non-complex objects deliberately returning op_htrans instead of op_strans for consistency with the Mat variant of strans()
-template<typename T1>
-arma_warn_unused
-inline
-const OpCube<T1, op_htrans>
-strans
-  (
-  const BaseCube<typename T1::elem_type, T1>& expr,
-  const typename arma_not_cx<typename T1::elem_type>::result*  junk = nullptr
-  )
-  {
-  arma_debug_sigprint();
-  arma_ignore(junk);
-  
-  return OpCube<T1, op_htrans>(expr.get_ref());
   }
 
 
