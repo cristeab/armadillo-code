@@ -87,7 +87,7 @@ glue_cubemul::apply_noalias(Cube<eT>& out, const Cube<eT>& A, const Cube<eT>& B)
       {
       std::ostringstream tmp;
       
-      tmp << "cubemul(): incompatible cube dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
+      tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
       
       arma_stop_logic_error(tmp.str());
       }
@@ -127,6 +127,178 @@ glue_cubemul::apply_noalias(Cube<eT>& out, const Cube<eT>& A, const Cube<eT>& B)
       else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A_slice_s) * htrans(B_slice_s); }
       }
     }
+  }
+
+
+
+//
+
+
+
+template<typename T1, typename T2>
+inline
+Cube<typename T1::elem_type>
+glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Base<typename T1::elem_type,T2>& expr_B)
+  {
+  arma_debug_sigprint();
+  
+  typedef typename T1::elem_type eT;
+  
+  const strip_trans<T1> SA(expr_A.get_ref());
+  const strip_trans<T2> SB(expr_B.get_ref());
+  
+  constexpr bool do_strans_A = strip_trans<T1>::do_strans;
+  constexpr bool do_htrans_A = strip_trans<T1>::do_htrans;
+  
+  constexpr bool do_strans_B = strip_trans<T2>::do_strans;
+  constexpr bool do_htrans_B = strip_trans<T2>::do_htrans;
+  
+  const  unwrap_cube<typename strip_trans<T1>::stored_type> UA(SA.M);
+  const quasi_unwrap<typename strip_trans<T2>::stored_type> UB(SB.M);
+  
+  const Cube<eT>& A = UA.M;
+  const  Mat<eT>& B = UB.M;
+  
+  constexpr bool do_trans_A = (do_strans_A || do_htrans_A);
+  constexpr bool do_trans_B = (do_strans_B || do_htrans_B);
+  
+  const uword final_A_n_rows = (do_trans_A == false) ? A.n_rows : A.n_cols;
+  const uword final_A_n_cols = (do_trans_A == false) ? A.n_cols : A.n_rows;
+  
+  const uword final_B_n_rows = (do_trans_B == false) ? B.n_rows : B.n_cols;
+  const uword final_B_n_cols = (do_trans_B == false) ? B.n_cols : B.n_rows;
+  
+  if(arma_config::check_conform)
+    {
+    if(final_A_n_cols != final_B_n_rows)
+      {
+      std::ostringstream tmp;
+      
+      tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols;
+      
+      arma_stop_logic_error(tmp.str());
+      }
+    }
+  
+  Cube<eT> out(final_A_n_rows, final_B_n_cols, A.n_slices, arma_nozeros_indicator());
+  
+  for(uword s=0; s < A.n_slices; ++s)
+    {
+    const Mat<eT> A_slice_s(const_cast<eT*>(A.slice_memptr(s)), A.n_rows, A.n_cols, false, true);
+    
+    Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
+    
+    if( (do_trans_A == false) && (do_trans_B == false) )
+      {
+      out_slice_s = A_slice_s * B;
+      }
+    else
+    if( (do_trans_A == false) && (do_trans_B == true ) )
+      {
+           if(do_strans_B)  { out_slice_s = A_slice_s * strans(B); }
+      else if(do_htrans_B)  { out_slice_s = A_slice_s * htrans(B); }
+      }
+    else
+    if( (do_trans_A == true ) && (do_trans_B == false) )
+      {
+           if(do_strans_A)  { out_slice_s = strans(A_slice_s) * B; }
+      else if(do_htrans_A)  { out_slice_s = htrans(A_slice_s) * B; }
+      }
+    else
+    if( (do_trans_A == true ) && (do_trans_B == true ) )
+      {
+           if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A_slice_s) * strans(B); }
+      else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A_slice_s) * htrans(B); }
+      else if( (do_htrans_A) && (do_strans_B) )  { out_slice_s = htrans(A_slice_s) * strans(B); }
+      else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A_slice_s) * htrans(B); }
+      }
+    }
+  
+  return out;
+  }
+
+
+
+template<typename T1, typename T2>
+inline
+Cube<typename T1::elem_type>
+glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCube<typename T1::elem_type,T2>& expr_B)
+  {
+  arma_debug_sigprint();
+  
+  typedef typename T1::elem_type eT;
+  
+  const strip_trans<T1> SA(expr_A.get_ref());
+  const strip_trans<T2> SB(expr_B.get_ref());
+  
+  constexpr bool do_strans_A = strip_trans<T1>::do_strans;
+  constexpr bool do_htrans_A = strip_trans<T1>::do_htrans;
+  
+  constexpr bool do_strans_B = strip_trans<T2>::do_strans;
+  constexpr bool do_htrans_B = strip_trans<T2>::do_htrans;
+  
+  const quasi_unwrap<typename strip_trans<T1>::stored_type> UA(SA.M);
+  const  unwrap_cube<typename strip_trans<T2>::stored_type> UB(SB.M);
+  
+  const  Mat<eT>& A = UA.M;
+  const Cube<eT>& B = UB.M;
+  
+  constexpr bool do_trans_A = (do_strans_A || do_htrans_A);
+  constexpr bool do_trans_B = (do_strans_B || do_htrans_B);
+  
+  const uword final_A_n_rows = (do_trans_A == false) ? A.n_rows : A.n_cols;
+  const uword final_A_n_cols = (do_trans_A == false) ? A.n_cols : A.n_rows;
+  
+  const uword final_B_n_rows = (do_trans_B == false) ? B.n_rows : B.n_cols;
+  const uword final_B_n_cols = (do_trans_B == false) ? B.n_cols : B.n_rows;
+  
+  if(arma_config::check_conform)
+    {
+    if(final_A_n_cols != final_B_n_rows)
+      {
+      std::ostringstream tmp;
+      
+      tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
+      
+      arma_stop_logic_error(tmp.str());
+      }
+    }
+  
+  Cube<eT> out(final_A_n_rows, final_B_n_cols, B.n_slices, arma_nozeros_indicator());
+  
+  for(uword s=0; s < B.n_slices; ++s)
+    {
+    const Mat<eT> B_slice_s(const_cast<eT*>(B.slice_memptr(s)), B.n_rows, B.n_cols, false, true);
+    
+    Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
+    
+    if( (do_trans_A == false) && (do_trans_B == false) )
+      {
+      out_slice_s = A * B_slice_s;
+      }
+    else
+    if( (do_trans_A == false) && (do_trans_B == true ) )
+      {
+           if(do_strans_B)  { out_slice_s = A * strans(B_slice_s); }
+      else if(do_htrans_B)  { out_slice_s = A * htrans(B_slice_s); }
+      }
+    else
+    if( (do_trans_A == true ) && (do_trans_B == false) )
+      {
+           if(do_strans_A)  { out_slice_s = strans(A) * B_slice_s; }
+      else if(do_htrans_A)  { out_slice_s = htrans(A) * B_slice_s; }
+      }
+    else
+    if( (do_trans_A == true ) && (do_trans_B == true ) )
+      {
+           if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A) * strans(B_slice_s); }
+      else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A) * htrans(B_slice_s); }
+      else if( (do_htrans_A) && (do_strans_B) )  { out_slice_s = htrans(A) * strans(B_slice_s); }
+      else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A) * htrans(B_slice_s); }
+      }
+    }
+  
+  return out;
   }
 
 

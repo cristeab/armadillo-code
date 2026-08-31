@@ -34,8 +34,29 @@ cubemul(const BaseCube<typename T1::elem_type,T1>& A, const BaseCube<typename T1
 
 
 
-// TODO: cubemul(mat,cube)
-// TODO: cubemul(cube,mat)
+template<typename T1, typename T2>
+arma_warn_unused
+inline
+Cube<typename T1::elem_type>
+cubemul(const BaseCube<typename T1::elem_type,T1>& A, const Base<typename T1::elem_type,T2>& B)
+  {
+  arma_debug_sigprint();
+  
+  return glue_cubemul::apply(A.get_ref(), B.get_ref());
+  }
+
+
+
+template<typename T1, typename T2>
+arma_warn_unused
+inline
+Cube<typename T1::elem_type>
+cubemul(const Base<typename T1::elem_type,T1>& A, const BaseCube<typename T1::elem_type,T2>& B)
+  {
+  arma_debug_sigprint();
+  
+  return glue_cubemul::apply(A.get_ref(), B.get_ref());
+  }
 
 
 
