@@ -72,14 +72,14 @@ glue_cubemul::apply_noalias(Cube<eT>& out, const Cube<eT>& A, const Cube<eT>& B)
   
   arma_conform_check( (A_n_slices != B.n_slices), "cubemul(): given cubes must have the same number of slices" );
   
-  constexpr bool do_trans_A = (do_strans_A || do_htrans_A);
-  constexpr bool do_trans_B = (do_strans_B || do_htrans_B);
+  constexpr bool do_xtrans_A = (do_strans_A || do_htrans_A);
+  constexpr bool do_xtrans_B = (do_strans_B || do_htrans_B);
   
-  const uword final_A_n_rows = (do_trans_A == false) ? A.n_rows : A.n_cols;
-  const uword final_A_n_cols = (do_trans_A == false) ? A.n_cols : A.n_rows;
+  const uword final_A_n_rows = (do_xtrans_A == false) ? A.n_rows : A.n_cols;
+  const uword final_A_n_cols = (do_xtrans_A == false) ? A.n_cols : A.n_rows;
   
-  const uword final_B_n_rows = (do_trans_B == false) ? B.n_rows : B.n_cols;
-  const uword final_B_n_cols = (do_trans_B == false) ? B.n_cols : B.n_rows;
+  const uword final_B_n_rows = (do_xtrans_B == false) ? B.n_rows : B.n_cols;
+  const uword final_B_n_cols = (do_xtrans_B == false) ? B.n_cols : B.n_rows;
   
   if(arma_config::check_conform)
     {
@@ -102,24 +102,24 @@ glue_cubemul::apply_noalias(Cube<eT>& out, const Cube<eT>& A, const Cube<eT>& B)
     
     Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
     
-    if( (do_trans_A == false) && (do_trans_B == false) )
+    if( (do_xtrans_A == false) && (do_xtrans_B == false) )
       {
       out_slice_s = A_slice_s * B_slice_s;
       }
     else
-    if( (do_trans_A == false) && (do_trans_B == true ) )
+    if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
       {
            if(do_strans_B)  { out_slice_s = A_slice_s * strans(B_slice_s); }
       else if(do_htrans_B)  { out_slice_s = A_slice_s * htrans(B_slice_s); }
       }
     else
-    if( (do_trans_A == true ) && (do_trans_B == false) )
+    if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
       {
            if(do_strans_A)  { out_slice_s = strans(A_slice_s) * B_slice_s; }
       else if(do_htrans_A)  { out_slice_s = htrans(A_slice_s) * B_slice_s; }
       }
     else
-    if( (do_trans_A == true ) && (do_trans_B == true ) )
+    if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
       {
            if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A_slice_s) * strans(B_slice_s); }
       else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A_slice_s) * htrans(B_slice_s); }
@@ -159,14 +159,14 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
   const Cube<eT>& A = UA.M;
   const  Mat<eT>& B = UB.M;
   
-  constexpr bool do_trans_A = (do_strans_A || do_htrans_A);
-  constexpr bool do_trans_B = (do_strans_B || do_htrans_B);
+  constexpr bool do_xtrans_A = (do_strans_A || do_htrans_A);
+  constexpr bool do_xtrans_B = (do_strans_B || do_htrans_B);
   
-  const uword final_A_n_rows = (do_trans_A == false) ? A.n_rows : A.n_cols;
-  const uword final_A_n_cols = (do_trans_A == false) ? A.n_cols : A.n_rows;
+  const uword final_A_n_rows = (do_xtrans_A == false) ? A.n_rows : A.n_cols;
+  const uword final_A_n_cols = (do_xtrans_A == false) ? A.n_cols : A.n_rows;
   
-  const uword final_B_n_rows = (do_trans_B == false) ? B.n_rows : B.n_cols;
-  const uword final_B_n_cols = (do_trans_B == false) ? B.n_cols : B.n_rows;
+  const uword final_B_n_rows = (do_xtrans_B == false) ? B.n_rows : B.n_cols;
+  const uword final_B_n_cols = (do_xtrans_B == false) ? B.n_cols : B.n_rows;
   
   if(arma_config::check_conform)
     {
@@ -188,24 +188,24 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
     
     Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
     
-    if( (do_trans_A == false) && (do_trans_B == false) )
+    if( (do_xtrans_A == false) && (do_xtrans_B == false) )
       {
       out_slice_s = A_slice_s * B;
       }
     else
-    if( (do_trans_A == false) && (do_trans_B == true ) )
+    if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
       {
            if(do_strans_B)  { out_slice_s = A_slice_s * strans(B); }
       else if(do_htrans_B)  { out_slice_s = A_slice_s * htrans(B); }
       }
     else
-    if( (do_trans_A == true ) && (do_trans_B == false) )
+    if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
       {
            if(do_strans_A)  { out_slice_s = strans(A_slice_s) * B; }
       else if(do_htrans_A)  { out_slice_s = htrans(A_slice_s) * B; }
       }
     else
-    if( (do_trans_A == true ) && (do_trans_B == true ) )
+    if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
       {
            if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A_slice_s) * strans(B); }
       else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A_slice_s) * htrans(B); }
@@ -243,14 +243,14 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
   const  Mat<eT>& A = UA.M;
   const Cube<eT>& B = UB.M;
   
-  constexpr bool do_trans_A = (do_strans_A || do_htrans_A);
-  constexpr bool do_trans_B = (do_strans_B || do_htrans_B);
+  constexpr bool do_xtrans_A = (do_strans_A || do_htrans_A);
+  constexpr bool do_xtrans_B = (do_strans_B || do_htrans_B);
   
-  const uword final_A_n_rows = (do_trans_A == false) ? A.n_rows : A.n_cols;
-  const uword final_A_n_cols = (do_trans_A == false) ? A.n_cols : A.n_rows;
+  const uword final_A_n_rows = (do_xtrans_A == false) ? A.n_rows : A.n_cols;
+  const uword final_A_n_cols = (do_xtrans_A == false) ? A.n_cols : A.n_rows;
   
-  const uword final_B_n_rows = (do_trans_B == false) ? B.n_rows : B.n_cols;
-  const uword final_B_n_cols = (do_trans_B == false) ? B.n_cols : B.n_rows;
+  const uword final_B_n_rows = (do_xtrans_B == false) ? B.n_rows : B.n_cols;
+  const uword final_B_n_cols = (do_xtrans_B == false) ? B.n_cols : B.n_rows;
   
   if(arma_config::check_conform)
     {
@@ -272,24 +272,24 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
     
     Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
     
-    if( (do_trans_A == false) && (do_trans_B == false) )
+    if( (do_xtrans_A == false) && (do_xtrans_B == false) )
       {
       out_slice_s = A * B_slice_s;
       }
     else
-    if( (do_trans_A == false) && (do_trans_B == true ) )
+    if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
       {
            if(do_strans_B)  { out_slice_s = A * strans(B_slice_s); }
       else if(do_htrans_B)  { out_slice_s = A * htrans(B_slice_s); }
       }
     else
-    if( (do_trans_A == true ) && (do_trans_B == false) )
+    if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
       {
            if(do_strans_A)  { out_slice_s = strans(A) * B_slice_s; }
       else if(do_htrans_A)  { out_slice_s = htrans(A) * B_slice_s; }
       }
     else
-    if( (do_trans_A == true ) && (do_trans_B == true ) )
+    if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
       {
            if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A) * strans(B_slice_s); }
       else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A) * htrans(B_slice_s); }
