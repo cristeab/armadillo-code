@@ -14028,7 +14028,7 @@ using <a href="#inv">inv()</a> or <a href="#inv_sympd">inv_sympd()</a> with the 
 </li>
 <li>
 to find approximate solutions to rank deficient or poorly conditioned systems of linear equations,
-using <a href="#solve">solve()</a> with the <code>solve_opts::scale_eps</code> option can be faster
+using <a href="#solve">solve()</a> with the <code>solve_opts::scale_thresh</code> option can be faster
 </li>
 </ul>
 </li>
@@ -14328,7 +14328,7 @@ the solution can be computed faster by explicitly indicating that <i>A</i> is tr
 <tr><td><code>solve_opts::refine</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>apply iterative refinement to improve solution quality &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::equilibrate</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>equilibrate the system before solving &nbsp; (matrix <i>A</i> must be square)</td></tr>
 <tr><td><code>solve_opts::likely_sympd</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>indicate that matrix <i>A</i> is likely symmetric/hermitian positive definite (sympd)</td></tr>
-<tr><td><code>solve_opts::scale_eps</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>use machine epsilon scaled by matrix size as rcond threshold for detecting poorly conditioned systems</td></tr>
+<tr><td><code>solve_opts::scale_thresh</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>use machine epsilon scaled by matrix size as rcond threshold for detecting poorly conditioned systems</td></tr>
 <tr><td><code>solve_opts::allow_ugly</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>keep solutions of systems that are singular to working precision (low rcond)</td></tr>
 <tr><td><code>solve_opts::no_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not find approximate solutions for rank deficient / poorly conditioned systems</td></tr>
 <!--
@@ -14358,7 +14358,7 @@ If a rank deficient (or poorly conditioned) system is detected and the <code>sol
 <li>not all sympd matrices are automatically detected; to directly indicate that matrix <i>A</i> is sympd, use <code>solve_opts::likely_sympd</code></li>
 <li>if matrix <i>A</i> is known to be symmetric but not positive definite, use <code>solve_opts::force_sym</code> to find the solution faster</li>
 <li>for detecting poorly conditioned systems, the default rcond threshold is machine epsilon (<a href="#constants">datum::eps</a>)</li>
-<li>the <code>solve_opts::scale_eps</code> option changes the rcond threshold to <i>max(A.n_rows, A.n_cols)&thinsp;&middot;&thinsp;datum::eps</i>, which widens the detection of poorly conditioned systems</li>
+<li>the <code>solve_opts::scale_thresh</code> option changes the rcond threshold to <i>max(A.n_rows, A.n_cols)&thinsp;&middot;&thinsp;datum::eps</i>, which widens the detection of poorly conditioned systems</li>
 <li>using <code>solve_opts::force_approx</code> is only advised if the system is known to be poorly conditioned or rank deficient; the approximate solver is computationally expensive</li>
 </ul>
 </li>
@@ -20892,7 +20892,7 @@ List of additions and changes for each version:
 <a name="version_156"></a>
 <li>Version 15.6:
 <ul>
-<li>expanded <a href="#solve">solve()</a> with <i>solve_opts::scale_eps</i> option to widen detection of poorly conditioned systems</li>
+<li>expanded <a href="#solve">solve()</a> with <i>solve_opts::scale_thresh</i> option to widen detection of poorly conditioned systems</li>
 <li>expanded <a href="#trans">trans()</a> and <a href="#t_st_members">.t()</a> to handle cubes</li>
 <li>added <a href="#permute">permute()</a> to rearrange dimensions of cubes (generalised transpose)</li>
 <li>added <a href="#cubemul">cubemul()</a> for batched matrix multiplication of cube slices</li>
