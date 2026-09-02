@@ -11263,19 +11263,25 @@ See also:
 <br>
 <li>
 The dimension arguments (<i>d0</i>, <i>d1</i>, <i>d2</i>) describe the mapping of dimensions
+<ul>
+<li>d0 represents the <i>rows</i> dimension of the output cube</li>
+<li>d1 represents the <i>columns</i> dimension of the output cube</li>
+<li>d2 represents the <i>slices</i> dimension of the output cube</li>
+</ul>
+
 </li>
 <br>
 <li>
-The numerical value of each dimension argument specifies the dimension of cube <i>Q</i>; the value must be unique and one of: 0, 1, 2
+The numerical value of each dimension argument specifies the dimension of the given cube <i>Q</i>; the value must be unique and one of: 0, 1, 2
 <ul>
-<li>0 represents rows</li>
-<li>1 represents columns</li>
-<li>2 represents slices</li>
+<li>value 0 indicates the <i>rows</i> dimension of cube <i>Q</i></li>
+<li>value 1 indicates the <i>columns</i> dimension of cube <i>Q</i></li>
+<li>value 2 indicates the <i>slices</i> dimension of cube <i>Q</i></li>
 </ul>
 </li>
 <br>
 <li>
-<b>Caveat:</b> the dimension arguments do not specify the size of the permuted cube
+<b>Caveat:</b> the dimension arguments do not specify the size of the output cube
 </li>
 <br>
 <li>
