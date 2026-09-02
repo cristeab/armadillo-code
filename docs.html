@@ -306,7 +306,7 @@ Conrad Sanderson and Ryan Curtin.
 <tr><td><a href="#each_slice">.each_slice</a></td><td>&nbsp;</td><td>matrix operations applied to each slice of cube (aka "broadcasting")</td></tr>
 <tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
 <tr><td><a href="#set_imag">.set_imag&nbsp;/&nbsp;.set_real</a></td><td>&nbsp;</td><td>set imaginary/real part</td></tr>
-<tr><td><a href="#insert">.insert_rows&thinsp;/&thinsp;cols&thinsp;/&thinsp;slices</a></td><td>&nbsp;</td><td>insert vector/matrix/cube at specified row/column/slice</td></tr>
+<tr><td><a href="#insert">.insert_rows&thinsp;/&thinsp;cols&thinsp;/&thinsp;slices</a></td><td>&nbsp;</td><td>insert vector&thinsp;/&thinsp;matrix&thinsp;/&thinsp;cube at specified row/column/slice</td></tr>
 <tr><td><a href="#shed">.shed_rows&thinsp;/&thinsp;cols&thinsp;/&thinsp;slices</a></td><td>&nbsp;</td><td>remove specified rows/columns/slices</td></tr>
 <tr><td><a href="#swap_rows">.swap_rows&thinsp;/&thinsp;cols</a></td><td>&nbsp;</td><td>swap specified rows or columns</td></tr>
 <tr><td><a href="#swap">.swap</a></td><td>&nbsp;</td><td>swap contents with given object</td></tr>
@@ -322,7 +322,7 @@ Conrad Sanderson and Ryan Curtin.
 <tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
 <tr><td><a href="#as_col_row">.as_col&nbsp;/&nbsp;.as_row</a></td><td>&nbsp;</td><td>return flattened matrix as column or row vector</td></tr>
 <tr><td><a href="#col_row_as_mat">.col_as_mat&nbsp;/&nbsp;.row_as_mat</a></td><td>&nbsp;</td><td>return matrix representation of cube column or cube row</td></tr>
-<tr><td><a href="#as_dense">.as_dense</a></td><td>&nbsp;</td><td>return dense vector/matrix representation of sparse matrix expression</td></tr>
+<tr><td><a href="#as_dense">.as_dense</a></td><td>&nbsp;</td><td>return dense vector&thinsp;/&thinsp;matrix&thinsp; representation of sparse matrix expression</td></tr>
 <tr><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td><td><small><small>&nbsp;</small></small></td></tr>
 <tr><td><a href="#t_st_members">.t&nbsp;/&nbsp;.st&nbsp;</a></td><td>&nbsp;</td><td>return matrix transpose</td></tr>
 <tr><td><a href="#i_member">.i&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td><td>&nbsp;</td><td>return inverse of square matrix</td></tr>
@@ -5995,7 +5995,7 @@ Member function of any sparse matrix expression
 </li>
 <br>
 <li>
-Returns a dense vector/matrix representation of the sparse matrix expression
+Returns a dense vector&thinsp;/&thinsp;matrix&thinsp; representation of the sparse matrix expression
 </li>
 <br>
 <li>
@@ -9719,7 +9719,7 @@ The optional argument <i>k</i> indicates that the differences are calculated rec
 </li>
 <br>
 <li>
-The resulting number of differences is <i>n&thinsp;&minus;&thinsp;k</i>, where <i>n</i> is the number of elements; if <i>n&thinsp;&le;&thinsp;k</i>, the number of differences is zero (ie. an empty vector/matrix is returned)
+The resulting number of differences is <i>n&thinsp;&minus;&thinsp;k</i>, where <i>n</i> is the number of elements; if <i>n&thinsp;&le;&thinsp;k</i>, the number of differences is zero (ie. an empty vector&thinsp;/&thinsp;matrix&thinsp; is returned)
 </li>
 <br>
 <li>
@@ -11751,7 +11751,7 @@ cube B = repcube(A, 4, 5, 6);
 <br><b>reshape( Q, size(R) )</b>
 <ul>
 <li>
-Generate a vector/matrix/cube with given size specifications,
+Generate a vector&thinsp;/&thinsp;matrix&thinsp;/&thinsp;cube with given size specifications,
 whose elements are taken from the given object in a column-wise manner;
 the elements in the generated object are placed column-wise (ie. the first column is filled up before filling the second column)
 </li>
@@ -11824,7 +11824,7 @@ See also:
 <br><b>resize( Q, size(R) )</b>
 <ul>
 <li>
-Generate a vector/matrix/cube with given size specifications,
+Generate a vector&thinsp;/&thinsp;matrix&thinsp;/&thinsp;cube with given size specifications,
 whose elements as well as the layout of the elements are taken from the given object
 </li>
 <br>
@@ -13249,7 +13249,7 @@ See also:
 </table>
 <ul>
 <li>
-Cholesky decomposition of symmetric&thinsp;/&thinsp;hermitian matrix <i>X</i> into triangular matrix <i>R</i>, with an optional permutation vector/matrix <i>P</i>
+Cholesky decomposition of symmetric&thinsp;/&thinsp;hermitian matrix <i>X</i> into triangular matrix <i>R</i>, with an optional permutation vector&thinsp;/&thinsp;matrix&thinsp; <i>P</i>
 </li>
 <br>
 <li>
@@ -13265,7 +13265,7 @@ Forms 1 to 4 require <i>X</i> to be positive definite
 </li>
 <br>
 <li>
-Forms 5 to 6 require <i>X</i> to be positive semi-definite; pivoted decomposition provides a permutation vector/matrix <i>P</i> with type <a href="#Col">uvec</a> or <a href="#Mat">umat</a>
+Forms 5 to 6 require <i>X</i> to be positive semi-definite; pivoted decomposition provides a permutation vector&thinsp;/&thinsp;matrix&thinsp; <i>P</i> with type <a href="#Col">uvec</a> or <a href="#Mat">umat</a>
 </li>
 <br>
 <li>
@@ -16667,7 +16667,7 @@ Generate a random scalar, vector or matrix with elements sampled from a chi-squa
 <li>Each value in <i>DF</i> and <i>DF_scalar</i> must be greater than zero</li>
 <br>
 <li>
-For the <i>chi2rnd(DF)</i> form, the output vector/matrix has the same size and type as <i>DF</i>; each element in <i>DF</i> specifies a separate degree of freedom
+For the <i>chi2rnd(DF)</i> form, the output vector&thinsp;/&thinsp;matrix&thinsp; has the same size and type as <i>DF</i>; each element in <i>DF</i> specifies a separate degree of freedom
 </li>
 <br>
 <li>
@@ -20975,7 +20975,7 @@ List of additions and changes for each version:
 <li>faster interactions between sparse and dense matrices</li>
 <li>expanded <a href="#stats_fns">stddev()</a> to handle sparse matrices</li>
 <li>expanded relational operators to handle expressions between sparse matrices and scalars</li>
-<li>added <a href="#as_dense">.as_dense()</a> to obtain dense vector/matrix representation of any sparse matrix expression</li>
+<li>added <a href="#as_dense">.as_dense()</a> to obtain dense vector&thinsp;/&thinsp;matrix&thinsp; representation of any sparse matrix expression</li>
 <li>updated <a href="#constants">physical constants</a> to NIST 2022 CODATA values</li>
 </ul>
 </li>
