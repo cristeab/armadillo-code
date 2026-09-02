@@ -11257,24 +11257,25 @@ See also:
 
 <div class="pagebreak"></div><div class="noprint"><hr class="greyline"><br></div>
 <a name="permute"></a>
-<b>permute( Q, order )</b>
+<b>permute( Q, d0, d1, d2 )</b>
 <ul>
 <li>Rearrange the dimensions of cube <i>Q</i> (generalised transpose)</li>
 <br>
 <li>
-Parameter <i>order</i> is a vector that specifies the new order of the dimensions; it must have the type <code><a href="#Col">uvec</a></code>
+The dimension arguments (<i>d0</i>, <i>d1</i>, <i>d2</i>) describe the mapping of dimensions
 </li>
 <br>
 <li>
-Parameter <i>order</i> must contain a permutation of {0,&thinsp;1,&thinsp;2}; dimension identifiers start at 0; each dimension identifier must appear only once
+The numerical value of each dimension argument specifies the dimension of cube <i>Q</i>; the value must be unique and one of: 0, 1, 2
+<ul>
+<li>0 represents rows</li>
+<li>1 represents columns</li>
+<li>2 represents slices</li>
+</ul>
 </li>
 <br>
 <li>
-Dimension <i>n</i> of cube <i>Q</i> is remapped to the dimension specified in <i>order(n)</i>
-</li>
-<br>
-<li>
-Dimension identifiers have the following meaning: 0 represents rows, 1 represents columns, 2 represents slices
+<b>Caveat:</b> the dimension arguments do not specify the size of the permuted cube
 </li>
 <br>
 <li>
@@ -11284,7 +11285,7 @@ Examples:
 cube A(4, 5, 6, fill::randu);
 
 // transpose each slice (swap rows and columns)
-cube B = permute( A, uvec({1, 0, 2}) );
+cube B = permute( A, 1, 0, 2 );
 
 // size of B: 5 x 4 x 6
 </pre>
