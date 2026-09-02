@@ -517,7 +517,7 @@ struct is_mtGlueCube< mtGlueCube<eT, T1, T2, glue_type> >
 
 
 template<typename T1>
-struct is_arma_type
+struct is_arma_type2
   {
   static constexpr bool value
   =  is_Mat<T1>::value
@@ -539,6 +539,17 @@ struct is_arma_type
   || is_SpToDOp<T1>::value
   || is_SpToDGlue<T1>::value
   ;
+  };
+
+
+
+// due to rather baroque C++ rules for proving constant expressions,
+// certain compilers may get confused with the combination of conditional inheritance, nested classes and the shenanigans in is_Mat_fixed_only.
+// below we explicitly ensure the type is forced to be const, which seems to eliminate the confusion.
+template<typename T1>
+struct is_arma_type
+  {
+  static constexpr bool value = is_arma_type2<const T1>::value;
   };
 
 
