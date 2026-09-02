@@ -81,16 +81,13 @@ glue_cubemul::apply_noalias(Cube<eT>& out, const Cube<eT>& A, const Cube<eT>& B)
   const uword final_B_n_rows = (do_xtrans_B == false) ? B.n_rows : B.n_cols;
   const uword final_B_n_cols = (do_xtrans_B == false) ? B.n_cols : B.n_rows;
   
-  if(arma_config::check_conform)
+  if( (arma_config::check_conform) && (final_A_n_cols != final_B_n_rows) )
     {
-    if(final_A_n_cols != final_B_n_rows)
-      {
-      std::ostringstream tmp;
-      
-      tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
-      
-      arma_stop_logic_error(tmp.str());
-      }
+    std::ostringstream tmp;
+    
+    tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
+    
+    arma_stop_logic_error(tmp.str());
     }
   
   out.set_size(final_A_n_rows, final_B_n_cols, A_n_slices);
@@ -168,16 +165,13 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
   const uword final_B_n_rows = (do_xtrans_B == false) ? B.n_rows : B.n_cols;
   const uword final_B_n_cols = (do_xtrans_B == false) ? B.n_cols : B.n_rows;
   
-  if(arma_config::check_conform)
+  if( (arma_config::check_conform) && (final_A_n_cols != final_B_n_rows) )
     {
-    if(final_A_n_cols != final_B_n_rows)
-      {
-      std::ostringstream tmp;
-      
-      tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols;
-      
-      arma_stop_logic_error(tmp.str());
-      }
+    std::ostringstream tmp;
+    
+    tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << 'x' << A.n_slices << " and " << final_B_n_rows << 'x' << final_B_n_cols;
+    
+    arma_stop_logic_error(tmp.str());
     }
   
   Cube<eT> out(final_A_n_rows, final_B_n_cols, A.n_slices, arma_nozeros_indicator());
@@ -252,16 +246,13 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
   const uword final_B_n_rows = (do_xtrans_B == false) ? B.n_rows : B.n_cols;
   const uword final_B_n_cols = (do_xtrans_B == false) ? B.n_cols : B.n_rows;
   
-  if(arma_config::check_conform)
+  if( (arma_config::check_conform) && (final_A_n_cols != final_B_n_rows) )
     {
-    if(final_A_n_cols != final_B_n_rows)
-      {
-      std::ostringstream tmp;
-      
-      tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
-      
-      arma_stop_logic_error(tmp.str());
-      }
+    std::ostringstream tmp;
+    
+    tmp << "cubemul(): incompatible dimensions: " << final_A_n_rows << 'x' << final_A_n_cols << " and " << final_B_n_rows << 'x' << final_B_n_cols << 'x' << B.n_slices;
+    
+    arma_stop_logic_error(tmp.str());
     }
   
   Cube<eT> out(final_A_n_rows, final_B_n_cols, B.n_slices, arma_nozeros_indicator());
