@@ -55,7 +55,7 @@ op_permute::apply(Cube<typename T1::elem_type>& out, const OpCube<T1,op_permute>
     op_permute::apply_noalias(out, X, d0, d1, d2);
     }
   }
-  
+
 
 
 template<typename eT>
