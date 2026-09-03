@@ -92,6 +92,8 @@ glue_cubemul::apply_noalias(Cube<eT>& out, const Cube<eT>& A, const Cube<eT>& B)
   
   out.set_size(final_A_n_rows, final_B_n_cols, A_n_slices);
   
+  if(out.is_empty())  { return; }
+  
   for(uword s=0; s < A_n_slices; ++s)
     {
     const Mat<eT> A_slice_s(const_cast<eT*>(A.slice_memptr(s)), A.n_rows, A.n_cols, false, true);
@@ -176,35 +178,38 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
   
   Cube<eT> out(final_A_n_rows, final_B_n_cols, A.n_slices, arma_nozeros_indicator());
   
-  for(uword s=0; s < A.n_slices; ++s)
+  if(out.is_empty() == false)
     {
-    const Mat<eT> A_slice_s(const_cast<eT*>(A.slice_memptr(s)), A.n_rows, A.n_cols, false, true);
-    
-    Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
-    
-    if( (do_xtrans_A == false) && (do_xtrans_B == false) )
+    for(uword s=0; s < A.n_slices; ++s)
       {
-      out_slice_s = A_slice_s * B;
-      }
-    else
-    if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
-      {
-           if(do_strans_B)  { out_slice_s = A_slice_s * strans(B); }
-      else if(do_htrans_B)  { out_slice_s = A_slice_s * htrans(B); }
-      }
-    else
-    if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
-      {
-           if(do_strans_A)  { out_slice_s = strans(A_slice_s) * B; }
-      else if(do_htrans_A)  { out_slice_s = htrans(A_slice_s) * B; }
-      }
-    else
-    if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
-      {
-           if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A_slice_s) * strans(B); }
-      else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A_slice_s) * htrans(B); }
-      else if( (do_htrans_A) && (do_strans_B) )  { out_slice_s = htrans(A_slice_s) * strans(B); }
-      else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A_slice_s) * htrans(B); }
+      const Mat<eT> A_slice_s(const_cast<eT*>(A.slice_memptr(s)), A.n_rows, A.n_cols, false, true);
+      
+      Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
+      
+      if( (do_xtrans_A == false) && (do_xtrans_B == false) )
+        {
+        out_slice_s = A_slice_s * B;
+        }
+      else
+      if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
+        {
+             if(do_strans_B)  { out_slice_s = A_slice_s * strans(B); }
+        else if(do_htrans_B)  { out_slice_s = A_slice_s * htrans(B); }
+        }
+      else
+      if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
+        {
+             if(do_strans_A)  { out_slice_s = strans(A_slice_s) * B; }
+        else if(do_htrans_A)  { out_slice_s = htrans(A_slice_s) * B; }
+        }
+      else
+      if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
+        {
+             if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A_slice_s) * strans(B); }
+        else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A_slice_s) * htrans(B); }
+        else if( (do_htrans_A) && (do_strans_B) )  { out_slice_s = htrans(A_slice_s) * strans(B); }
+        else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A_slice_s) * htrans(B); }
+        }
       }
     }
   
@@ -257,35 +262,38 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
   
   Cube<eT> out(final_A_n_rows, final_B_n_cols, B.n_slices, arma_nozeros_indicator());
   
-  for(uword s=0; s < B.n_slices; ++s)
+  if(out.is_empty() == false)
     {
-    const Mat<eT> B_slice_s(const_cast<eT*>(B.slice_memptr(s)), B.n_rows, B.n_cols, false, true);
-    
-    Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
-    
-    if( (do_xtrans_A == false) && (do_xtrans_B == false) )
+    for(uword s=0; s < B.n_slices; ++s)
       {
-      out_slice_s = A * B_slice_s;
-      }
-    else
-    if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
-      {
-           if(do_strans_B)  { out_slice_s = A * strans(B_slice_s); }
-      else if(do_htrans_B)  { out_slice_s = A * htrans(B_slice_s); }
-      }
-    else
-    if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
-      {
-           if(do_strans_A)  { out_slice_s = strans(A) * B_slice_s; }
-      else if(do_htrans_A)  { out_slice_s = htrans(A) * B_slice_s; }
-      }
-    else
-    if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
-      {
-           if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A) * strans(B_slice_s); }
-      else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A) * htrans(B_slice_s); }
-      else if( (do_htrans_A) && (do_strans_B) )  { out_slice_s = htrans(A) * strans(B_slice_s); }
-      else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A) * htrans(B_slice_s); }
+      const Mat<eT> B_slice_s(const_cast<eT*>(B.slice_memptr(s)), B.n_rows, B.n_cols, false, true);
+      
+      Mat<eT> out_slice_s(out.slice_memptr(s), final_A_n_rows, final_B_n_cols, false, true);
+      
+      if( (do_xtrans_A == false) && (do_xtrans_B == false) )
+        {
+        out_slice_s = A * B_slice_s;
+        }
+      else
+      if( (do_xtrans_A == false) && (do_xtrans_B == true ) )
+        {
+             if(do_strans_B)  { out_slice_s = A * strans(B_slice_s); }
+        else if(do_htrans_B)  { out_slice_s = A * htrans(B_slice_s); }
+        }
+      else
+      if( (do_xtrans_A == true ) && (do_xtrans_B == false) )
+        {
+             if(do_strans_A)  { out_slice_s = strans(A) * B_slice_s; }
+        else if(do_htrans_A)  { out_slice_s = htrans(A) * B_slice_s; }
+        }
+      else
+      if( (do_xtrans_A == true ) && (do_xtrans_B == true ) )
+        {
+             if( (do_strans_A) && (do_strans_B) )  { out_slice_s = strans(A) * strans(B_slice_s); }
+        else if( (do_strans_A) && (do_htrans_B) )  { out_slice_s = strans(A) * htrans(B_slice_s); }
+        else if( (do_htrans_A) && (do_strans_B) )  { out_slice_s = htrans(A) * strans(B_slice_s); }
+        else if( (do_htrans_A) && (do_htrans_B) )  { out_slice_s = htrans(A) * htrans(B_slice_s); }
+        }
       }
     }
   
