@@ -40,7 +40,7 @@ op_permute::apply(Cube<typename T1::elem_type>& out, const OpCube<T1,op_permute>
   
   const bool dims_ok = (d0 <= uword(2)) && (d1 <= uword(2)) && (d2 <= uword(2)) && (d0 != d1) && (d0 != d2) && (d1 != d2);
   
-  arma_check( (dims_ok == false), "permute(): each mapping dimension must be unique and one of: 0, 1, 2" );
+  arma_conform_check( (dims_ok == false), "permute(): each mapping dimension must be unique and one of: 0, 1, 2" );
   
   if(U.is_alias(out))
     {
