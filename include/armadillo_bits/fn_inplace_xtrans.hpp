@@ -220,9 +220,21 @@ inplace_strans(Cube<eT>& X)
   
   // better-than-nothing implementation
   
-  Cube<eT> Y = strans(X);
-  
-  X.steal_mem(Y);
+  if(X.n_rows == X.n_cols)
+    {
+    for(uword s=0; s < X.n_slices; ++s)
+      {
+      Mat<eT> X_slice_s(const_cast<eT*>(X.slice_memptr(s)), X.n_rows, X.n_cols, false, true);
+      
+      op_strans::apply_mat_inplace(X_slice_s);
+      }
+    }
+  else
+    {
+    Cube<eT> Y = strans(X);
+    
+    X.steal_mem(Y);
+    }
   }
 
 
@@ -236,9 +248,21 @@ inplace_htrans(Cube<eT>& X)
   
   // better-than-nothing implementation
   
-  Cube<eT> Y = htrans(X);
-  
-  X.steal_mem(Y);
+  if(X.n_rows == X.n_cols)
+    {
+    for(uword s=0; s < X.n_slices; ++s)
+      {
+      Mat<eT> X_slice_s(const_cast<eT*>(X.slice_memptr(s)), X.n_rows, X.n_cols, false, true);
+      
+      op_htrans::apply_mat_inplace(X_slice_s);
+      }
+    }
+  else
+    {
+    Cube<eT> Y = htrans(X);
+    
+    X.steal_mem(Y);
+    }
   }
 
 
@@ -252,9 +276,7 @@ inplace_trans(Cube<eT>& X)
   
   // better-than-nothing implementation
   
-  Cube<eT> Y = trans(X);
-  
-  X.steal_mem(Y);
+  inplace_htrans(X);
   }
 
 
@@ -304,9 +326,7 @@ inplace_trans(SpMat<eT>& X)
   
   // better-than-nothing implementation
   
-  SpMat<eT> Y = trans(X);
-  
-  X.steal_mem(Y);
+  inplace_htrans(X);
   }
 
 
