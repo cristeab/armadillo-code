@@ -16,7 +16,7 @@
 // ------------------------------------------------------------------------
 
 
-//! \addtogroup fn_inplace_strans
+//! \addtogroup fn_inplace_xtrans
 //! @{
 
 
@@ -88,6 +88,121 @@ inplace_strans
         }
       }
     }
+  }
+
+
+
+//
+
+
+
+template<typename eT>
+inline
+typename
+enable_if2
+  <
+  is_cx<eT>::no,
+  void
+  >::result
+inplace_htrans
+  (
+        Mat<eT>& X,
+  const char*    method = "std"
+  )
+  {
+  arma_debug_sigprint();
+  
+  inplace_strans(X, method);
+  }
+
+
+
+template<typename eT>
+inline
+typename
+enable_if2
+  <
+  is_cx<eT>::yes,
+  void
+  >::result
+inplace_htrans
+  (
+        Mat<eT>& X,
+  const char*    method = "std"
+  )
+  {
+  arma_debug_sigprint();
+  
+  const char sig = (method != nullptr) ? method[0] : char(0);
+  
+  arma_conform_check( ((sig != 's') && (sig != 'l')), "inplace_htrans(): unknown method specified" );
+  
+  const bool low_memory = (sig == 'l');
+  
+  if( (low_memory == false) || (X.n_rows == X.n_cols) )
+    {
+    op_htrans::apply_mat_inplace(X);
+    }
+  else
+    {
+    inplace_strans(X, method);
+    
+    X = conj(X);
+    }
+  }
+
+
+
+//
+
+
+
+template<typename eT>
+inline
+typename
+enable_if2
+  <
+  is_cx<eT>::no,
+  void
+  >::result
+inplace_trans
+  (
+        Mat<eT>& X,
+  const char*    method = "std"
+  )
+  {
+  arma_debug_sigprint();
+  
+  const char sig = (method != nullptr) ? method[0] : char(0);
+  
+  arma_conform_check( ((sig != 's') && (sig != 'l')), "inplace_trans(): unknown method specified" );
+  
+  inplace_strans(X, method);
+  }
+
+
+
+template<typename eT>
+inline
+typename
+enable_if2
+  <
+  is_cx<eT>::yes,
+  void
+  >::result
+inplace_trans
+  (
+        Mat<eT>& X,
+  const char*    method = "std"
+  )
+  {
+  arma_debug_sigprint();
+  
+  const char sig = (method != nullptr) ? method[0] : char(0);
+  
+  arma_conform_check( ((sig != 's') && (sig != 'l')), "inplace_trans(): unknown method specified" );
+  
+  inplace_htrans(X, method);
   }
 
 
