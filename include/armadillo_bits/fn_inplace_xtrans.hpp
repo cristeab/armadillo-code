@@ -220,7 +220,7 @@ inplace_strans(Cube<eT>& X)
   
   // better-than-nothing implementation
   
-  if(X.n_rows == X.n_cols)
+  if( (X.n_rows == X.n_cols) && (X.is_empty() == false) )
     {
     for(uword s=0; s < X.n_slices; ++s)
       {
@@ -248,7 +248,7 @@ inplace_htrans(Cube<eT>& X)
   
   // better-than-nothing implementation
   
-  if(X.n_rows == X.n_cols)
+  if( (X.n_rows == X.n_cols) && (X.is_empty() == false) )
     {
     for(uword s=0; s < X.n_slices; ++s)
       {
