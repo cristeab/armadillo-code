@@ -77,7 +77,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
     constexpr bool do_htrans_B = strip_xtrans<T2>::do_htrans;
     
     const unwrap_cube<typename strip_permute<T1>::stored_type> UA(SA.M);
-    const unwrap_cube<typename   strip_xtrans<T2>::stored_type> UB(SB.M);
+    const unwrap_cube<typename  strip_xtrans<T2>::stored_type> UB(SB.M);
     
     if(UA.is_alias(out) || UB.is_alias(out))
       {
@@ -106,7 +106,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
     constexpr bool do_strans_B = true;
     constexpr bool do_htrans_B = false;
     
-    const unwrap_cube<typename   strip_xtrans<T1>::stored_type> UA(SA.M);
+    const unwrap_cube<typename  strip_xtrans<T1>::stored_type> UA(SA.M);
     const unwrap_cube<typename strip_permute<T2>::stored_type> UB(SB.M);
     
     if(UA.is_alias(out) || UB.is_alias(out))
@@ -251,7 +251,7 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
     constexpr bool do_htrans_B = strip_xtrans<T2>::do_htrans;
     
     const  unwrap_cube<typename strip_permute<T1>::stored_type> UA(SA.M);
-    const quasi_unwrap<typename   strip_xtrans<T2>::stored_type> UB(SB.M);
+    const quasi_unwrap<typename  strip_xtrans<T2>::stored_type> UB(SB.M);
     
     glue_cubemul::apply_noalias<eT, do_strans_A, do_htrans_A, do_strans_B, do_htrans_B>(out, UA.M, UB.M);
     }
@@ -371,7 +371,7 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
     constexpr bool do_strans_B = true;
     constexpr bool do_htrans_B = false;
     
-    const quasi_unwrap<typename   strip_xtrans<T1>::stored_type> UA(SA.M);
+    const quasi_unwrap<typename  strip_xtrans<T1>::stored_type> UA(SA.M);
     const  unwrap_cube<typename strip_permute<T2>::stored_type> UB(SB.M);
     
     glue_cubemul::apply_noalias<eT, do_strans_A, do_htrans_A, do_strans_B, do_htrans_B>(out, UA.M, UB.M);
