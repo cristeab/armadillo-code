@@ -40,10 +40,10 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
     const strip_permute<T1> SA(X.A);
     const strip_permute<T2> SB(X.B);
     
-    constexpr bool do_strans_A = strip_permute<T1>::do_permute;
+    constexpr bool do_strans_A = true;
     constexpr bool do_htrans_A = false;
     
-    constexpr bool do_strans_B = strip_permute<T2>::do_permute;
+    constexpr bool do_strans_B = true;
     constexpr bool do_htrans_B = false;
     
     const unwrap_cube<typename strip_permute<T1>::stored_type> UA(SA.M);
@@ -70,7 +70,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
     const strip_permute<T1> SA(X.A);
     const   strip_trans<T2> SB(X.B);
     
-    constexpr bool do_strans_A = strip_permute<T1>::do_permute;
+    constexpr bool do_strans_A = true;
     constexpr bool do_htrans_A = false;
     
     constexpr bool do_strans_B = strip_trans<T2>::do_strans;
@@ -103,7 +103,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
     constexpr bool do_strans_A = strip_trans<T1>::do_strans;
     constexpr bool do_htrans_A = strip_trans<T1>::do_htrans;
     
-    constexpr bool do_strans_B = strip_permute<T2>::do_permute;
+    constexpr bool do_strans_B = true;
     constexpr bool do_htrans_B = false;
     
     const unwrap_cube<typename   strip_trans<T1>::stored_type> UA(SA.M);
@@ -244,7 +244,7 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
     const strip_permute<T1> SA(expr_A.get_ref());
     const   strip_trans<T2> SB(expr_B.get_ref());
     
-    constexpr bool do_strans_A = strip_permute<T1>::do_permute;
+    constexpr bool do_strans_A = true;
     constexpr bool do_htrans_A = false;
     
     constexpr bool do_strans_B = strip_trans<T2>::do_strans;
@@ -368,7 +368,7 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
     constexpr bool do_strans_A = strip_trans<T1>::do_strans;
     constexpr bool do_htrans_A = strip_trans<T1>::do_htrans;
     
-    constexpr bool do_strans_B = strip_permute<T2>::do_permute;
+    constexpr bool do_strans_B = true;
     constexpr bool do_htrans_B = false;
     
     const quasi_unwrap<typename   strip_trans<T1>::stored_type> UA(SA.M);
