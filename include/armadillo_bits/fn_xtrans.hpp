@@ -16,7 +16,7 @@
 // ------------------------------------------------------------------------
 
 
-//! \addtogroup fn_trans
+//! \addtogroup fn_xtrans
 //! @{
 
 
@@ -56,6 +56,48 @@ htrans
 
 
 
+template<typename T1>
+arma_warn_unused
+arma_inline
+const Op<T1, op_strans>
+strans
+  (
+  const T1& X,
+  const typename enable_if< is_arma_type<T1>::value >::result* junk1 = nullptr,
+  const typename arma_cx_only<typename T1::elem_type>::result* junk2 = nullptr
+  )
+  {
+  arma_debug_sigprint();
+  arma_ignore(junk1);
+  arma_ignore(junk2);
+  
+  return Op<T1, op_strans>(X);
+  }
+
+
+
+// NOTE: for non-complex objects, deliberately returning op_htrans instead of op_strans,
+// NOTE: due to currently more optimisations available when using op_htrans, especially by glue_times
+template<typename T1>
+arma_warn_unused
+arma_inline
+const Op<T1, op_htrans>
+strans
+  (
+  const T1& X,
+  const typename enable_if< is_arma_type<T1>::value >::result* junk1 = nullptr,
+  const typename arma_not_cx<typename T1::elem_type>::result*  junk2 = nullptr
+  )
+  {
+  arma_debug_sigprint();
+  arma_ignore(junk1);
+  arma_ignore(junk2);
+  
+  return Op<T1, op_htrans>(X);
+  }
+
+
+
 //
 
 
@@ -90,6 +132,21 @@ htrans
   return OpCube<T1, op_htrans>(expr.get_ref());
   }
 
+
+
+template<typename T1>
+arma_warn_unused
+inline
+const OpCube<T1, op_strans>
+strans
+  (
+  const BaseCube<typename T1::elem_type, T1>& expr
+  )
+  {
+  arma_debug_sigprint();
+  
+  return OpCube<T1, op_strans>(expr.get_ref());
+  }
 
 
 //
@@ -126,6 +183,46 @@ htrans
   {
   arma_debug_sigprint();
   arma_ignore(junk);
+  
+  return SpOp<T1, spop_htrans>(X);
+  }
+
+
+
+template<typename T1>
+arma_warn_unused
+arma_inline
+const SpOp<T1, spop_strans>
+strans
+  (
+  const T1& X,
+  const typename enable_if< is_arma_sparse_type<T1>::value >::result* junk1 = nullptr,
+  const typename arma_cx_only<typename T1::elem_type>::result*        junk2 = nullptr
+  )
+  {
+  arma_debug_sigprint();
+  arma_ignore(junk1);
+  arma_ignore(junk2);
+  
+  return SpOp<T1, spop_strans>(X);
+  }
+
+
+
+template<typename T1>
+arma_warn_unused
+arma_inline
+const SpOp<T1, spop_htrans>
+strans
+  (
+  const T1& X,
+  const typename enable_if< is_arma_sparse_type<T1>::value >::result* junk1 = nullptr,
+  const typename arma_not_cx<typename T1::elem_type>::result*         junk2 = nullptr
+  )
+  {
+  arma_debug_sigprint();
+  arma_ignore(junk1);
+  arma_ignore(junk2);
   
   return SpOp<T1, spop_htrans>(X);
   }
