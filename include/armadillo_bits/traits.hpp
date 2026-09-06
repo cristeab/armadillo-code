@@ -1458,4 +1458,26 @@ struct is_sym_expr< Op<T1, op_symmatl> >
   };
 
 
+//
+
+
+template<typename T1>
+struct is_permute_equiv_to_strans_expr
+  {
+  static constexpr bool eval(const T1&)  { return false; }
+  };
+
+template<typename T1>
+struct is_permute_equiv_to_strans_expr< OpCube<T1, op_permute> >
+  {
+  static
+  arma_inline
+  bool
+  eval(const OpCube<T1, op_permute>& expr)
+    {
+    return (expr.aux_uword_a == uword(1)) && (expr.aux_uword_b == uword(0)) && (expr.aux_uword_c == uword(2));
+    }
+  };
+
+
 //! @}

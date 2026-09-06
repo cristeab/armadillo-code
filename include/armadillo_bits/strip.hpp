@@ -315,6 +315,48 @@ struct strip_trans< OpCube<T1, op_strans> >
 
 
 template<typename T1>
+struct strip_permute
+  {
+  typedef T1 stored_type;
+  
+  inline
+  strip_permute(const T1& X)
+    : M(X)
+    {
+    arma_debug_sigprint();
+    }
+  
+  static constexpr bool do_permute = false;
+  
+  const T1& M;
+  };
+
+
+
+template<typename T1>
+struct strip_permute< OpCube<T1, op_permute> >
+  {
+  typedef T1 stored_type;
+  
+  inline
+  strip_permute(const OpCube<T1, op_permute>& X)
+    : M(X.m)
+    {
+    arma_debug_sigprint();
+    }
+  
+  static constexpr bool do_permute = true;
+  
+  const T1& M;
+  };
+
+
+
+//
+
+
+
+template<typename T1>
 struct sp_strip_trans
   {
   typedef T1 stored_type;
