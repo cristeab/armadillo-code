@@ -35,7 +35,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
   
   if(XA_is_permute_equiv_to_strans && XB_is_permute_equiv_to_strans)
     {
-    arma_debug_print("optimisation: X.A and X.B permute is equivalent to strans");
+    arma_debug_print("case: X.A and X.B permute is equivalent to strans");
     
     const strip_permute<T1> SA(X.A);
     const strip_permute<T2> SB(X.B);
@@ -65,7 +65,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
   else
   if(XA_is_permute_equiv_to_strans)
     {
-    arma_debug_print("optimisation: X.A permute is equivalent to strans");
+    arma_debug_print("case: X.A permute is equivalent to strans");
     
     const strip_permute<T1> SA(X.A);
     const  strip_xtrans<T2> SB(X.B);
@@ -95,7 +95,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
   else
   if(XB_is_permute_equiv_to_strans)
     {
-    arma_debug_print("optimisation: X.B permute is equivalent to strans");
+    arma_debug_print("case: X.B permute is equivalent to strans");
     
     const  strip_xtrans<T1> SA(X.A);
     const strip_permute<T2> SB(X.B);
@@ -124,6 +124,8 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
     }
   else
     {
+    arma_debug_print("case: default operation");
+    
     const strip_xtrans<T1> SA(X.A);
     const strip_xtrans<T2> SB(X.B);
     
@@ -239,7 +241,7 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
   
   if(is_permute_equiv_to_strans_expr<T1>::eval(expr_A.get_ref()))
     {
-    arma_debug_print("optimisation: permute is equivalent to strans");
+    arma_debug_print("case: permute is equivalent to strans");
     
     const strip_permute<T1> SA(expr_A.get_ref());
     const  strip_xtrans<T2> SB(expr_B.get_ref());
@@ -257,6 +259,8 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
     }
   else
     {
+    arma_debug_print("case: default operation");
+    
     const strip_xtrans<T1> SA(expr_A.get_ref());
     const strip_xtrans<T2> SB(expr_B.get_ref());
     
@@ -358,7 +362,7 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
   
   if(is_permute_equiv_to_strans_expr<T2>::eval(expr_B.get_ref()))
     {
-    arma_debug_print("optimisation: permute is equivalent to strans");
+    arma_debug_print("case: permute is equivalent to strans");
     
     const  strip_xtrans<T1> SA(expr_A.get_ref());
     const strip_permute<T2> SB(expr_B.get_ref());
@@ -376,6 +380,8 @@ glue_cubemul::apply(const Base<typename T1::elem_type,T1>& expr_A, const BaseCub
     }
   else
     {
+    arma_debug_print("case: default operation");
+    
     const strip_xtrans<T1> SA(expr_A.get_ref());
     const strip_xtrans<T2> SB(expr_B.get_ref());
     
