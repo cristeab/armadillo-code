@@ -35,7 +35,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
   
   if(XA_is_permute_equiv_to_strans && XB_is_permute_equiv_to_strans)
     {
-    arma_debug_print("optimisation: permute is equivalent to strans");
+    arma_debug_print("optimisation: X.A and X.B permute is equivalent to strans");
     
     const strip_permute<T1> SA(X.A);
     const strip_permute<T2> SB(X.B);
@@ -65,7 +65,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
   else
   if(XA_is_permute_equiv_to_strans)
     {
-    arma_debug_print("optimisation: permute is equivalent to strans");
+    arma_debug_print("optimisation: X.A permute is equivalent to strans");
     
     const strip_permute<T1> SA(X.A);
     const  strip_xtrans<T2> SB(X.B);
@@ -95,7 +95,7 @@ glue_cubemul::apply(Cube<typename T1::elem_type>& out, const GlueCube<T1,T2,glue
   else
   if(XB_is_permute_equiv_to_strans)
     {
-    arma_debug_print("optimisation: permute is equivalent to strans");
+    arma_debug_print("optimisation: X.B permute is equivalent to strans");
     
     const  strip_xtrans<T1> SA(X.A);
     const strip_permute<T2> SB(X.B);
@@ -268,8 +268,6 @@ glue_cubemul::apply(const BaseCube<typename T1::elem_type,T1>& expr_A, const Bas
     
     const  unwrap_cube<typename strip_xtrans<T1>::stored_type> UA(SA.M);
     const quasi_unwrap<typename strip_xtrans<T2>::stored_type> UB(SB.M);
-    
-    Cube<eT> out;
     
     glue_cubemul::apply_noalias<eT, do_strans_A, do_htrans_A, do_strans_B, do_htrans_B>(out, UA.M, UB.M);
     }
