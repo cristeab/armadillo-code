@@ -207,4 +207,108 @@ inplace_trans
 
 
 
+//
+
+
+
+template<typename eT>
+inline
+void
+inplace_strans(Cube<eT>& X)
+  {
+  arma_debug_sigprint();
+  
+  // better-than-nothing implementation
+  
+  Cube<eT> Y = strans(X);
+  
+  X.steal_mem(Y);
+  }
+
+
+
+template<typename eT>
+inline
+void
+inplace_htrans(Cube<eT>& X)
+  {
+  arma_debug_sigprint();
+  
+  // better-than-nothing implementation
+  
+  Cube<eT> Y = htrans(X);
+  
+  X.steal_mem(Y);
+  }
+
+
+
+template<typename eT>
+inline
+void
+inplace_trans(Cube<eT>& X)
+  {
+  arma_debug_sigprint();
+  
+  // better-than-nothing implementation
+  
+  Cube<eT> Y = trans(X);
+  
+  X.steal_mem(Y);
+  }
+
+
+
+//
+
+
+
+template<typename eT>
+inline
+void
+inplace_strans(SpMat<eT>& X)
+  {
+  arma_debug_sigprint();
+  
+  // better-than-nothing implementation
+  
+  SpMat<eT> Y = strans(X);
+  
+  X.steal_mem(Y);
+  }
+
+
+
+template<typename eT>
+inline
+void
+inplace_htrans(SpMat<eT>& X)
+  {
+  arma_debug_sigprint();
+  
+  // better-than-nothing implementation
+  
+  SpMat<eT> Y = htrans(X);
+  
+  X.steal_mem(Y);
+  }
+
+
+
+template<typename eT>
+inline
+void
+inplace_trans(SpMat<eT>& X)
+  {
+  arma_debug_sigprint();
+  
+  // better-than-nothing implementation
+  
+  SpMat<eT> Y = trans(X);
+  
+  X.steal_mem(Y);
+  }
+
+
+
 //! @}
