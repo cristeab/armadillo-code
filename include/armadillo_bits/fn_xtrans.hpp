@@ -149,8 +149,9 @@ strans
   }
 
 
+
 //
-// handling of sparse matrices
+
 
 
 template<typename T1>
