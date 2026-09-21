@@ -476,5 +476,5 @@ of LLM generated code.
   https://github.com/RUrlus/carma
 
 * Bandicoot: C++ library providing Armadillo-like API on GPUs  
-  https://coot.sourceforge.io/
+  https://coot.sourceforge.io
 
