@@ -475,3 +475,6 @@ of LLM generated code.
 * CARMA: interface between Armadillo and Python / NumPy  
   https://github.com/RUrlus/carma
 
+* Bandicoot: C++ library providing Armadillo-like API on GPUs  
+  https://coot.sourceforge.io/
+
