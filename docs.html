@@ -2195,6 +2195,9 @@ If <i>sort_locations</i> is set to <i>false</i>, the <i>locations</i> matrix is 
 <li>
 If <i>check_for_zeros</i> is set to <i>false</i>, the <i>values</i> vector is assumed to contain no zero values; do not set this to <i>false</i> unless you know what you are doing!
 </li>
+<br>
+<li><b>NOTE:</b> the sparse matrix class has an internal caching mechanism which provides efficient read/write access to individual elements, such as <code>X(row,col) = val;</code> this reduces the need for batch insertion via the above constructors
+</li>
 </ul>
 </ul>
 <br>
