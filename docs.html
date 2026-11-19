@@ -497,8 +497,9 @@ Conrad Sanderson and Ryan Curtin.
 <tr style="background-color: #F5F5F5;"><td><a href="#qz">qz&nbsp;&nbsp;</a></td><td>&nbsp;</td><td>generalised Schur decomposition</td></tr>
 <tr style="background-color: #F5F5F5;"><td><a href="#schur">schur</a></td><td>&nbsp;</td><td>Schur decomposition</td></tr>
 <tr><td><a href="#solve">solve</a></td><td>&nbsp;</td><td>solve systems of linear equations</td></tr>
+<tr><td><a href="#solve_factoriser">solve_factoriser</a></td><td>&nbsp;</td><td>class for reusing factorisation to solve systems of linear equations</td></tr>
 <tr><td><a href="#solve_lse">solve_lse</a></td><td>&nbsp;</td><td>solve linear least squares with equality constraints</td></tr>
-<tr><td><a href="#svd">svd</a></td><td>&nbsp;</td><td>singular value decomposition</td></tr>
+<tr style="background-color: #F5F5F5;"><td><a href="#svd">svd</a></td><td>&nbsp;</td><td>singular value decomposition</td></tr>
 <tr style="background-color: #F5F5F5;"><td><a href="#svd_econ">svd_econ</a></td><td>&nbsp;</td><td>economical singular value decomposition</td></tr>
 <tr style="background-color: #F5F5F5;"><td><a href="#sylvester">sylvester</a></td><td>&nbsp;</td><td>Sylvester equation solver</td></tr>
 </tbody>
@@ -515,7 +516,7 @@ Conrad Sanderson and Ryan Curtin.
 <tr style="background-color: #F5F5F5;"><td><a href="#eigs_gen">eigs_gen</a></td><td>&nbsp;</td><td>limited number of eigenvalues &amp; eigenvectors of sparse general square matrix</td></tr>
 <tr><td><a href="#svds">svds</a></td><td>&nbsp;</td><td>truncated svd: limited number of singular values &amp; singular vectors of sparse matrix</td></tr>
 <tr style="background-color: #F5F5F5;"><td><a href="#spsolve">spsolve</a></td><td>&nbsp;</td><td>solve sparse systems of linear equations</td></tr>
-<tr style="background-color: #F5F5F5;"><td><a href="#spsolve_factoriser">spsolve_factoriser</a></td><td>&nbsp;</td><td>factoriser for solving sparse systems of linear equations</td></tr>
+<tr style="background-color: #F5F5F5;"><td><a href="#spsolve_factoriser">spsolve_factoriser</a></td><td>&nbsp;</td><td>class for reusing factorisation to solve sparse systems of linear equations</td></tr>
 </tbody>
 </table>
 </ul>
@@ -6117,7 +6118,7 @@ if the given matrix is know to be symmetric positive definite, <a href="#inv_sym
 </li>
 <li>
 to solve a system of linear equations, such as <i>X&nbsp;=&nbsp;A.i()&thinsp;*&thinsp;B</i>,
-<a href="#solve">solve()</a> can be faster and/or more accurate
+using <a href="#solve">solve()</a> or <a href="#solve_factoriser">solve_factoriser</a> can be faster and/or more accurate
 </li>
 </ul>
 </li>
@@ -6141,6 +6142,7 @@ See also:
 <li><a href="#rcond">rcond()</a></li>
 <li><a href="#pinv">pinv()</a></li>
 <li><a href="#solve">solve()</a></li>
+<li><a href="#solve_factoriser">solve_factoriser</a></li>
 </ul>
 </li>
 <br>
@@ -13673,7 +13675,7 @@ If <i>A</i> is not square sized, a <i>std::logic_error</i> exception is thrown
 <li>if matrix <i>A</i> is know to be symmetric positive definite, <a href="#inv_sympd">inv_sympd()</a> is faster</li>
 <li>if matrix <i>A</i> is know to be diagonal, use <i>inv(&thinsp;diagmat(A)&thinsp;)</i></li>
 <li>if matrix <i>A</i> is know to be triangular, use <i>inv(&thinsp;trimatu(A)&thinsp;)</i> or <i>inv(&thinsp;trimatl(A)&thinsp;)</i></li>
-<li>to solve a system of linear equations, such as <i>Z&nbsp;=&nbsp;inv(X)&thinsp;*&thinsp;Y</i>, <a href="#solve">solve()</a> can be faster and/or more accurate</li>
+<li>to solve a system of linear equations, such as <i>Z&nbsp;=&nbsp;inv(X)&thinsp;*&thinsp;Y</i>, using <a href="#solve">solve()</a> or <a href="#solve_factoriser">solve_factoriser</a> can be faster and/or more accurate</li>
 </ul>
 </li>
 <br>
@@ -13707,6 +13709,7 @@ See also:
 <li><a href="#rcond">rcond()</a>
 <li><a href="#pinv">pinv()</a>
 <li><a href="#solve">solve()</a></li>
+<li><a href="#solve_factoriser">solve_factoriser</a></li>
 <li><a href="#diagmat">diagmat()</a></li>
 <li><a href="#trimat">trimatu() / trimatl()</a></li>
 <li><a href="#powmat">powmat()</a></li>
@@ -13765,7 +13768,7 @@ If <i>A</i> is not square sized, a <i>std::logic_error</i> exception is thrown
 <li>
 <b>Caveat:</b> 
 to solve a system of linear equations, such as <i>Z&nbsp;=&nbsp;inv_sympd(X)&thinsp;*&thinsp;Y</i>,
-using <a href="#solve">solve()</a> can be faster and/or more accurate
+using using <a href="#solve">solve()</a> or <a href="#solve_factoriser">solve_factoriser</a> can be faster and/or more accurate
 </li>
 <br>
 <li>
@@ -13799,6 +13802,7 @@ See also:
 <li><a href="#rcond">rcond()</a>
 <li><a href="#pinv">pinv()</a>
 <li><a href="#solve">solve()</a></li>
+<li><a href="#solve_factoriser">solve_factoriser</a></li>
 <li><a href="#eig_sym">eig_sym()</a></li>
 <li><a href="#is_sympd">.is_sympd()</a></li>
 <li><a href="https://mathworld.wolfram.com/MatrixInverse.html">matrix inverse in MathWorld</a></li>
@@ -14044,7 +14048,7 @@ using <a href="#inv">inv()</a> or <a href="#inv_sympd">inv_sympd()</a> with the 
 </li>
 <li>
 to find approximate solutions to rank deficient or poorly conditioned systems of linear equations,
-using <a href="#solve">solve()</a> with the <code>solve_opts::scale_thresh</code> option can be faster
+using <a href="#solve">solve()</a> or <a href="#solve_factoriser">solve_factoriser</a> with the <code>solve_opts::scale_thresh</code> option can be faster
 </li>
 </ul>
 </li>
@@ -14068,6 +14072,7 @@ See also:
 <li><a href="#i_member">.i()</a></li>
 <li><a href="#inv">inv()</a></li>
 <li><a href="#solve">solve()</a></li>
+<li><a href="#solve_factoriser">solve_factoriser</a></li>
 <li><a href="#svd">svd()</a></li>
 <li><a href="#constants">datum::eps</a></li>
 <li><a href="https://mathworld.wolfram.com/Pseudoinverse.html">Pseudoinverse in MathWorld</a></li>
@@ -14312,7 +14317,8 @@ See also:
 similar functionality to the \ operator in Matlab/Octave, ie. <i>X&nbsp;=&nbsp;A&thinsp;\&thinsp;B</i>
 </li>
 <br>
-<li><i>A</i> can be square sized (critically determined system), or non-square (under/over-determined system); <i>A</i> can be rank deficient or poorly conditioned
+<li>
+<i>A</i> can be square sized (critically determined system), or non-square (under/over-determined system); <i>A</i> can be rank deficient or poorly conditioned
 </li>
 <br>
 <li>
@@ -14362,7 +14368,7 @@ the above settings can be combined using the <code>+</code> operator; for exampl
 <br>
 <li>
 If a rank deficient (or poorly conditioned) system is detected and the <code>solve_opts::no_approx</code> option is <b>not</b> enabled, a warning is emitted and an approximate (minimum-norm) solution is attempted;
-<br>since Armadillo 10.4, this warning can be disabled by setting <a href="#config_hpp">ARMA_WARN_LEVEL</a> to 1 before including the armadillo header:
+the warning can be disabled by setting <a href="#config_hpp">ARMA_WARN_LEVEL</a> to 1 before including the armadillo header:
 <br><code>#define ARMA_WARN_LEVEL 1</code>
 <br><code>#include&nbsp;&lt;armadillo&gt;</code>
 </li>
@@ -14376,6 +14382,7 @@ If a rank deficient (or poorly conditioned) system is detected and the <code>sol
 <li>for detecting poorly conditioned systems, the default rcond threshold is machine epsilon (<a href="#constants">datum::eps</a>)</li>
 <li>the <code>solve_opts::scale_thresh</code> option changes the rcond threshold to <i>max(A.n_rows, A.n_cols)&thinsp;&middot;&thinsp;datum::eps</i>, which widens the detection of poorly conditioned systems</li>
 <li>using <code>solve_opts::force_approx</code> is only advised if the system is known to be poorly conditioned or rank deficient; the approximate solver is computationally expensive</li>
+<li>to reuse the factorisation of <i>A</i> for finding solutions where <i>B</i> is varied, use the <a href="#solve_factoriser">solve_factoriser</a> class</li>
 </ul>
 </li>
 <br>
@@ -14422,6 +14429,7 @@ mat X3 = solve(trimatu(A), B);  // indicate that A is triangular
 <li>
 See also:
 <ul>
+<li><a href="#solve_factoriser">solve_factoriser</a></li>
 <li><a href="#solve_lse">solve_lse()</a></li>
 <li><a href="#inv">inv()</a></li>
 <li><a href="#pinv">pinv()</a></li>
@@ -14429,7 +14437,7 @@ See also:
 <li><a href="#sylvester">sylvester()</a></li>
 <li><a href="#spsolve">spsolve()</a> - solve sparse system of linear equations</li>
 <li><a href="https://mathworld.wolfram.com/LinearSystemofEquations.html">linear system of equations in MathWorld</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Linear_system_of_equations">system of linear equations in Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/System_of_linear_equations">system of linear equations in Wikipedia</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Band_matrix">band matrix in Wikipedia</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Definiteness_of_a_matrix">definiteness of a matrix in Wikipedia</a></li>
 <li><a href="https://mathworld.wolfram.com/PositiveDefiniteMatrix.html">positive definite matrix in MathWorld</a></li>
@@ -14440,6 +14448,152 @@ See also:
 <br>
 </ul>
 
+<div class="pagebreak"></div><div class="noprint"><hr class="greyline"><br></div>
+<a name="solve_factoriser"></a>
+<b>solve_factoriser</b>
+<br>
+<ul>
+<li>
+Class for factorisation of <b>dense</b> matrix <i>A</i> for solving systems of linear equations in the form <i>A*X&thinsp;=&thinsp;B</i>
+</li>
+<br>
+<li>
+Allows the factorisation of <i>A</i> to be reused for finding solutions where <i>B</i> is varied
+</li>
+<br>
+<li>
+The number of rows in <i>A</i> and <i>B</i> must be the same
+</li>
+<br>
+<li>
+<i>A</i> can be square sized (critically determined system), or non-square (under/over-determined system); <i>A</i> can be rank deficient or poorly conditioned
+</li>
+<br>
+<li>
+By default, matrix <i>A</i> is analysed to automatically determine its structure: general, symmetric&thinsp;/&thinsp;hermitian positive definite (sympd), triangular;
+based on the detected structure, a specialised factoriser is used for faster execution;
+if no factorisation is found (or the matrix has low rcond), an approximate factoriser (based on SVD) is automatically used as a fallback
+</li>
+<br>
+<li>
+For an instance of <i>solve_factoriser</i> named as <i>SF</i>, the member functions are:
+<br>
+<br>
+<b>SF.factorise(</b>A<b>)</b>
+<br>
+<b>SF.factorise(</b>A<b>, </b>settings<b>)</b>
+<ul>
+<li>compute the factorisation of matrix <i>A</i></li>
+<li>if the factorisation fails, a bool set to <i>false</i> is returned</li>
+<li>
+the <i>settings</i> argument is optional; it is one of the following, or a combination thereof:
+<br>
+<br>
+<table>
+<tbody>
+<tr><td><code>solve_opts::likely_sympd</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>indicate that matrix <i>A</i> is likely symmetric&thinsp;/&thinsp;hermitian positive definite (sympd)</td></tr>
+<tr><td><code>solve_opts::scale_thresh</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>use machine epsilon scaled by matrix size as rcond threshold for detecting poorly conditioned matrices</td></tr>
+<tr><td><code>solve_opts::allow_ugly</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>keep factorisations of matrices that are singular to working precision (low rcond)</td></tr>
+<tr><td><code>solve_opts::no_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>do not find approximate factorisations for rank deficient / poorly conditioned systems</td></tr>
+<tr><td><code>solve_opts::force_approx</code></td><td>&nbsp;&nbsp;&nbsp;</td><td>force use of the approximate factoriser (SVD based)</td></tr>
+</tbody>
+</table>
+<br>
+</li>
+<li>the above settings can be combined using the <code>+</code> operator; for example: <code>solve_opts::likely_sympd&nbsp;+&nbsp;solve_opts::no_approx</code></li>
+<li>
+if a rank deficient (or poorly conditioned) matrix is detected and the <code>solve_opts::no_approx</code> option is <b>not</b> enabled, a warning is emitted and an approximate factorisation is attempted;
+the warning can be disabled by setting <a href="#config_hpp">ARMA_WARN_LEVEL</a> to 1 before including the armadillo header:
+<br><code>#define ARMA_WARN_LEVEL 1</code>
+<br><code>#include&nbsp;&lt;armadillo&gt;</code>
+</li>
+</ul>
+<br>
+<b>SF.solve(</b>X<b>, </b>B<b>)</b>
+<ul>
+<li>
+using the given <i>B</i> and the computed factorisation,
+store in <i>X</i> the solution to <i>A*X&thinsp;=&thinsp;B</i>
+</li>
+<li><i>B</i> can be a vector or matrix</li>
+<li>if computing the solution fails, <i>X</i> is reset and a bool set to <i>false</i> is returned</li>
+</ul>
+<br>
+<b>SF.rcond()</b>
+<ul>
+<li>
+return the 1-norm estimate of the reciprocal condition number computed during the factorisation
+  <ul>
+  <li>
+  values close to 1 suggest that the factorised matrix is well-conditioned
+  </li>
+  <li>
+  values close to 0 suggest that the factorised matrix is badly conditioned
+  </li>
+  </ul>
+</li>
+</ul>
+<br>
+<b>SF.reset()</b>
+<ul>
+<li>
+reset the instance and release all memory related to the stored factorisation;
+this is automatically done when the instance goes out of scope
+</li>
+</ul>
+<br>
+<li>
+<b>Caveats:</b>
+<ul>
+<li>if the factorisation of <i>A</i> does not need to be reused, use <a href="#solve">solve()</a> instead</li>
+<li>not all sympd matrices are automatically detected; to directly indicate that matrix <i>A</i> is sympd, use <code>solve_opts::likely_sympd</code></li>
+<li>for detecting poorly conditioned matrices, the default rcond threshold is machine epsilon (<a href="#constants">datum::eps</a>)</li>
+<li>the <code>solve_opts::scale_thresh</code> option changes the rcond threshold to <i>max(A.n_rows, A.n_cols)&thinsp;&middot;&thinsp;datum::eps</i>, which widens the detection of poorly conditioned matrices</li>
+<li>using <code>solve_opts::force_approx</code> is only advised if the matrix is known to be poorly conditioned or rank deficient; the approximate factoriser is computationally expensive</li>
+</ul>
+</li>
+<br>
+<li>
+Examples:
+<ul>
+<pre>
+mat A(100, 100, fill::randu);
+
+solve_factoriser SF;
+
+bool status = SF.factorise(A);
+
+if(status == false) { cout &lt;&lt; "factorisation failed" &lt;&lt; endl; }
+
+double rcond_value = SF.rcond();
+
+vec B1(100, fill::randu);
+vec B2(100, fill::randu);
+
+vec X1;
+vec X2;
+
+bool solution1_ok = SF.solve(X1,B1);
+bool solution2_ok = SF.solve(X2,B2);
+
+if(solution1_ok == false) { cout &lt;&lt; "couldn't find X1" &lt;&lt; endl; }
+if(solution2_ok == false) { cout &lt;&lt; "couldn't find X2" &lt;&lt; endl; }
+</pre>
+</ul>
+</li>
+<br>
+<li>
+See also:
+<ul>
+<li><a href="#solve">solve()</a></li>
+<li><a href="#inv">inv()</a></li>
+<li><a href="#pinv">pinv()</a></li>
+<li><a href="https://mathworld.wolfram.com/LinearSystemofEquations.html">linear system of equations in MathWorld</a></li>
+<li><a href="https://en.wikipedia.org/wiki/System_of_linear_equations">system of linear equations in Wikipedia</a></li>
+</ul>
+</li>
+<br>
+</ul>
 
 <div class="pagebreak"></div><div class="noprint"><hr class="greyline"><br></div>
 <a name="solve_lse"></a>
@@ -15131,7 +15285,7 @@ for <code>"lapack"</code>, sparse matrix <i>A</i> is converted to a dense matrix
 <b>Notes</b>:
 <ul>
 <li>the SuperLU solver is mainly useful for very large and/or very sparse matrices</li>
-<li>to reuse the SuperLU factorisation of <i>A</i> for finding solutions where <i>B</i> is iteratively changed, see the <a href="#spsolve_factoriser">spsolve_factoriser</a> class</li>
+<li>to reuse the SuperLU factorisation of <i>A</i> for finding solutions where <i>B</i> is varied, use the <a href="#spsolve_factoriser">spsolve_factoriser</a> class</li>
 <li>if there is sufficient amount of memory to store a dense version of matrix <i>A</i>, the LAPACK solver can be faster</li>
 </ul>
 </li>
@@ -15232,7 +15386,7 @@ See also:
 <li><a href="#solve">solve()</a> - solve dense system of linear equations</li>
 <li><a href="https://portal.nersc.gov/project/sparse/superlu/">SuperLU home page</a>
 <li><a href="https://mathworld.wolfram.com/LinearSystemofEquations.html">linear system of equations in MathWorld</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Linear_system_of_equations">system of linear equations in Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/System_of_linear_equations">system of linear equations in Wikipedia</a></li>
 </ul>
 </li>
 <br>
@@ -15248,7 +15402,7 @@ Class for factorisation of <b>sparse</b> matrix <i>A</i> for solving systems of 
 </li>
 <br>
 <li>
-Allows the SuperLU factorisation of <i>A</i> to be reused for finding solutions in cases where <i>B</i> is iteratively changed
+Allows the SuperLU factorisation of <i>A</i> to be reused for finding solutions where <i>B</i> is varied
 </li>
 <br>
 <li>
@@ -15343,7 +15497,7 @@ See also:
 <ul>
 <li><a href="#spsolve">spsolve()</a></li>
 <li><a href="https://mathworld.wolfram.com/LinearSystemofEquations.html">linear system of equations in MathWorld</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Linear_system_of_equations">system of linear equations in Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/System_of_linear_equations">system of linear equations in Wikipedia</a></li>
 </ul>
 </li>
 <br>
@@ -20982,6 +21136,7 @@ List of additions and changes for each version:
 <a name="version_158"></a>
 <li>Version 15.8:
 <ul>
+<li>added <a href="#solve_factoriser">solve_factoriser</a> class for reusing matrix factorisation to solve systems of linear equations</li>
 <li>added <a href="#solve_lse">solve_lse()</a> for solving linear least squares with equality constraints</li>
 <li>more efficient handling of <a href="#spones">spones()</a></li>
 <li>reworked detection of aliasing for cubes</li>
