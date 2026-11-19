@@ -1507,6 +1507,21 @@ namespace lapack
     #endif
     }
   
+  
+  
+  template<typename eT>
+  inline
+  void
+  gglse(const blas_int* m, const blas_int* n, const blas_int* p, eT* a, const blas_int* lda, eT* b, const blas_int* ldb, eT* c, eT* d, eT* x, eT* work, const blas_int* lwork, blas_int* info)
+    {
+    arma_type_check(( is_blas_type<eT>::value == false ));
+    
+         if(    is_float<eT>::value)  { typedef float    T; arma_fortran(arma_sgglse)(m, n, p, (T*)a, lda, (T*)b, ldb, (T*)c, (T*)d, (T*)x, (T*)work, lwork, info); }
+    else if(   is_double<eT>::value)  { typedef double   T; arma_fortran(arma_dgglse)(m, n, p, (T*)a, lda, (T*)b, ldb, (T*)c, (T*)d, (T*)x, (T*)work, lwork, info); }
+    else if( is_cx_float<eT>::value)  { typedef blas_cxf T; arma_fortran(arma_cgglse)(m, n, p, (T*)a, lda, (T*)b, ldb, (T*)c, (T*)d, (T*)x, (T*)work, lwork, info); }
+    else if(is_cx_double<eT>::value)  { typedef blas_cxd T; arma_fortran(arma_zgglse)(m, n, p, (T*)a, lda, (T*)b, ldb, (T*)c, (T*)d, (T*)x, (T*)work, lwork, info); }
+    }
+  
   }
 
 

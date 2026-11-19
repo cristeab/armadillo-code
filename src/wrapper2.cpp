@@ -1275,6 +1275,28 @@ extern "C"
       }
     
     
+    
+    void arma_fortran_with_prefix(arma_sgglse)(const blas_int* m, const blas_int* n, const blas_int* p,    float* a, const blas_int* lda,    float* b, const blas_int* ldb,    float* c,    float* d,    float* x,    float* work, const blas_int* lwork, blas_int* info)
+      {
+      arma_fortran_sans_prefix(arma_sgglse)(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+      }
+    
+    void arma_fortran_with_prefix(arma_dgglse)(const blas_int* m, const blas_int* n, const blas_int* p,   double* a, const blas_int* lda,   double* b, const blas_int* ldb,   double* c,   double* d,   double* x,   double* work, const blas_int* lwork, blas_int* info)
+      {
+      arma_fortran_sans_prefix(arma_dgglse)(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+      }
+    
+    void arma_fortran_with_prefix(arma_cgglse)(const blas_int* m, const blas_int* n, const blas_int* p, blas_cxf* a, const blas_int* lda, blas_cxf* b, const blas_int* ldb, blas_cxf* c, blas_cxf* d, blas_cxf* x, blas_cxf* work, const blas_int* lwork, blas_int* info)
+      {
+      arma_fortran_sans_prefix(arma_cgglse)(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+      }
+    
+    void arma_fortran_with_prefix(arma_zgglse)(const blas_int* m, const blas_int* n, const blas_int* p, blas_cxd* a, const blas_int* lda, blas_cxd* b, const blas_int* ldb, blas_cxd* c, blas_cxd* d, blas_cxd* x, blas_cxd* work, const blas_int* lwork, blas_int* info)
+      {
+      arma_fortran_sans_prefix(arma_zgglse)(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+      }
+    
+    
   #endif
   
   

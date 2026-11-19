@@ -298,6 +298,11 @@
   #define arma_cgebal cgebal
   #define arma_zgebal zgebal
   
+  #define arma_sgglse sgglse
+  #define arma_dgglse dgglse
+  #define arma_cgglse cgglse
+  #define arma_zgglse zgglse
+  
 #else
   
   #define arma_sgetrf SGETRF
@@ -562,6 +567,11 @@
   #define arma_dgebal DGEBAL
   #define arma_cgebal CGEBAL
   #define arma_zgebal ZGEBAL
+  
+  #define arma_sgglse SGGLSE
+  #define arma_dgglse DGGLSE
+  #define arma_cgglse CGGLSE
+  #define arma_zgglse ZGGLSE
   
 #endif
 
@@ -942,6 +952,12 @@ extern "C"
   void arma_fortran(arma_cgebal)(const char* job, const blas_int* n, blas_cxf* a, const blas_int* lda, blas_int* ilo, blas_int* ihi,  float* scale, blas_int* info, blas_len job_len) ARMA_NOEXCEPT;
   void arma_fortran(arma_zgebal)(const char* job, const blas_int* n, blas_cxd* a, const blas_int* lda, blas_int* ilo, blas_int* ihi, double* scale, blas_int* info, blas_len job_len) ARMA_NOEXCEPT;
   
+  // solve linear equality-constrained least squares problem
+  void arma_fortran(arma_sgglse)(const blas_int* m, const blas_int* n, const blas_int* p,    float* a, const blas_int* lda,    float* b, const blas_int* ldb,    float* c,    float* d,    float* x,    float* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  void arma_fortran(arma_dgglse)(const blas_int* m, const blas_int* n, const blas_int* p,   double* a, const blas_int* lda,   double* b, const blas_int* ldb,   double* c,   double* d,   double* x,   double* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  void arma_fortran(arma_cgglse)(const blas_int* m, const blas_int* n, const blas_int* p, blas_cxf* a, const blas_int* lda, blas_cxf* b, const blas_int* ldb, blas_cxf* c, blas_cxf* d, blas_cxf* x, blas_cxf* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  void arma_fortran(arma_zgglse)(const blas_int* m, const blas_int* n, const blas_int* p, blas_cxd* a, const blas_int* lda, blas_cxd* b, const blas_int* ldb, blas_cxd* c, blas_cxd* d, blas_cxd* x, blas_cxd* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  
 #else
   
   // prototypes without hidden arguments
@@ -1303,6 +1319,12 @@ extern "C"
   void arma_fortran(arma_dgebal)(const char* job, const blas_int* n,   double* a, const blas_int* lda, blas_int* ilo, blas_int* ihi, double* scale, blas_int* info) ARMA_NOEXCEPT;
   void arma_fortran(arma_cgebal)(const char* job, const blas_int* n, blas_cxf* a, const blas_int* lda, blas_int* ilo, blas_int* ihi,  float* scale, blas_int* info) ARMA_NOEXCEPT;
   void arma_fortran(arma_zgebal)(const char* job, const blas_int* n, blas_cxd* a, const blas_int* lda, blas_int* ilo, blas_int* ihi, double* scale, blas_int* info) ARMA_NOEXCEPT;
+  
+  // solve linear equality-constrained least squares problem
+  void arma_fortran(arma_sgglse)(const blas_int* m, const blas_int* n, const blas_int* p,    float* a, const blas_int* lda,    float* b, const blas_int* ldb,    float* c,    float* d,    float* x,    float* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  void arma_fortran(arma_dgglse)(const blas_int* m, const blas_int* n, const blas_int* p,   double* a, const blas_int* lda,   double* b, const blas_int* ldb,   double* c,   double* d,   double* x,   double* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  void arma_fortran(arma_cgglse)(const blas_int* m, const blas_int* n, const blas_int* p, blas_cxf* a, const blas_int* lda, blas_cxf* b, const blas_int* ldb, blas_cxf* c, blas_cxf* d, blas_cxf* x, blas_cxf* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
+  void arma_fortran(arma_zgglse)(const blas_int* m, const blas_int* n, const blas_int* p, blas_cxd* a, const blas_int* lda, blas_cxd* b, const blas_int* ldb, blas_cxd* c, blas_cxd* d, blas_cxd* x, blas_cxd* work, const blas_int* lwork, blas_int* info) ARMA_NOEXCEPT;
   
 #endif
 }

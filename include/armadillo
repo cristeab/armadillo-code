@@ -541,6 +541,7 @@ namespace arma
   #include "armadillo_bits/fn_qr.hpp"
   #include "armadillo_bits/fn_svd.hpp"
   #include "armadillo_bits/fn_solve.hpp"
+  #include "armadillo_bits/fn_solve_lse.hpp"
   #include "armadillo_bits/fn_repmat.hpp"
   #include "armadillo_bits/fn_repelem.hpp"
   #include "armadillo_bits/fn_reshape.hpp"
