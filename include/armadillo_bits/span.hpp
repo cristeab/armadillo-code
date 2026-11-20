@@ -41,49 +41,14 @@ struct span : public span_base<>
   uword b;
   bool  whole;
   
-  inline
-  constexpr
-  span()
-    : a(0)
-    , b(0)
-    , whole(true)
-    {
-    }
+  inline constexpr span()                : a(0), b(0), whole(true) {}
+  inline constexpr span(const span_alt&) : a(0), b(0), whole(true) {}
   
+  inline constexpr explicit span(const uword in_a                  ) : a(in_a), b(in_a), whole(false) {}
+  inline constexpr explicit span(const uword in_a, const uword in_b) : a(in_a), b(in_b), whole(false) {}
   
-  inline
-  constexpr
-  span(const span_alt&)
-    : a(0)
-    , b(0)
-    , whole(true)
-    {
-    }
-  
-  
-  inline
-  constexpr
-  explicit
-  span(const uword in_a)
-    : a(in_a)
-    , b(in_a)
-    , whole(false)
-    {
-    }
-  
-  
-  // the "explicit" keyword is required here to prevent automatic conversion of {a,b}
-  // into an instance of span() when submatrices are specified
-  inline
-  constexpr
-  explicit
-  span(const uword in_a, const uword in_b)
-    : a(in_a)
-    , b(in_b)
-    , whole(false)
-    {
-    }
-
+  inline constexpr  span(const span&) = default;
+  inline span& operator=(const span&) = default;
   };
 
 
