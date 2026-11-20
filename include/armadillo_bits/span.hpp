@@ -32,7 +32,7 @@ struct span_base
 
 
 template<typename junk>
-const span_alt span_base<junk>::all;
+constexpr span_alt span_base<junk>::all;
 
 
 struct span : public span_base<>
@@ -41,14 +41,14 @@ struct span : public span_base<>
   uword b;
   bool  whole;
   
-  inline constexpr span()                : a(0), b(0), whole(true) {}
-  inline constexpr span(const span_alt&) : a(0), b(0), whole(true) {}
+  constexpr span()                : a(0), b(0), whole(true) {}
+  constexpr span(const span_alt&) : a(0), b(0), whole(true) {}
   
-  inline constexpr explicit span(const uword in_a                  ) : a(in_a), b(in_a), whole(false) {}
-  inline constexpr explicit span(const uword in_a, const uword in_b) : a(in_a), b(in_b), whole(false) {}
+  constexpr explicit span(const uword in_a                  ) : a(in_a), b(in_a), whole(false) {}
+  constexpr explicit span(const uword in_a, const uword in_b) : a(in_a), b(in_b), whole(false) {}
   
-  inline constexpr  span(const span&) = default;
-  inline span& operator=(const span&) = default;
+  constexpr            span(const span&) = default;
+  constexpr span& operator=(const span&) = default;
   };
 
 
