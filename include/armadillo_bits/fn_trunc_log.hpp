@@ -24,7 +24,6 @@
 template<typename eT>
 arma_warn_unused
 inline
-static
 typename arma_real_only<eT>::result
 trunc_log(const eT x)
   {
@@ -50,7 +49,6 @@ trunc_log(const eT x)
 template<typename eT>
 arma_warn_unused
 inline
-static
 typename arma_integral_only<eT>::result
 trunc_log(const eT x)
   {
@@ -62,7 +60,6 @@ trunc_log(const eT x)
 template<typename T>
 arma_warn_unused
 inline
-static
 std::complex<T>
 trunc_log(const std::complex<T>& x)
   {
