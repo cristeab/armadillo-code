@@ -29,13 +29,13 @@ trunc_log(const eT x)
   {
   if(std::numeric_limits<eT>::is_iec559)
     {
-    if(x == std::numeric_limits<eT>::infinity())
+    if(x != std::numeric_limits<eT>::infinity())
       {
-      return Datum<eT>::log_max;
+      return (x <= eT(0)) ? Datum<eT>::log_min : std::log(x);
       }
     else
       {
-      return (x <= eT(0)) ? Datum<eT>::log_min : std::log(x);
+      return Datum<eT>::log_max;
       }
     }
   else
