@@ -88,6 +88,8 @@ guess_sympd_worker(const Mat<eT>& A)
       const eT A_ij = A_col[i];
       const eT A_ji = (*A_ji_ptr);
       
+      if( ((A_ij == eT(0)) || (A_ji == eT(0))) && (A_ij != A_ji) )  { return false; }
+      
       const eT A_ij_abs = (std::abs)(A_ij);
       const eT A_ji_abs = (std::abs)(A_ji);
       
@@ -200,6 +202,8 @@ guess_sympd_worker(const Mat<eT>& A)
       const  T  A_ji_real = std::real(A_ji);
       const  T  A_ji_imag = std::imag(A_ji);
       
+      if( ( ((A_ij_real == T(0)) && (A_ij_imag == T(0))) || ((A_ji_real == T(0)) && (A_ji_imag == T(0))) ) && (A_ij != A_ji) )  { return false; }
+      
       const T A_ji_real_abs = (std::abs)(A_ji_real);
       const T A_ji_imag_abs = (std::abs)(A_ji_imag);
       
@@ -308,6 +312,8 @@ is_approx_sym_worker(const Mat<eT>& A)
       const eT A_ij = A_col[i];
       const eT A_ji = (*A_ji_ptr);
       
+      if( ((A_ij == eT(0)) || (A_ji == eT(0))) && (A_ij != A_ji) )  { return false; }
+      
       const eT A_ij_abs = (std::abs)(A_ij);
       const eT A_ji_abs = (std::abs)(A_ji);
       
@@ -389,6 +395,8 @@ is_approx_sym_worker(const Mat<eT>& A)
       const eT& A_ji      = (*A_ji_ptr);
       const  T  A_ji_real = std::real(A_ji);
       const  T  A_ji_imag = std::imag(A_ji);
+      
+      if( ( ((A_ij_real == T(0)) && (A_ij_imag == T(0))) || ((A_ji_real == T(0)) && (A_ji_imag == T(0))) ) && (A_ij != A_ji) )  { return false; }
       
       const T A_ji_real_abs = (std::abs)(A_ji_real);
       const T A_ji_imag_abs = (std::abs)(A_ji_imag);
