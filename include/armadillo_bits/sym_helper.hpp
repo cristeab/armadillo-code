@@ -202,7 +202,7 @@ guess_sympd_worker(const Mat<eT>& A)
       const  T  A_ji_real = std::real(A_ji);
       const  T  A_ji_imag = std::imag(A_ji);
       
-      if( ( ((A_ij_real == T(0)) && (A_ij_imag == T(0))) || ((A_ji_real == T(0)) && (A_ji_imag == T(0))) ) && (A_ij != A_ji) )  { return false; }
+      if( ( ((A_ij_real == T(0)) && (A_ij_imag == T(0))) || ((A_ji_real == T(0)) && (A_ji_imag == T(0))) ) && ( (A_ij_real != A_ji_real) || (A_ij_imag != A_ji_imag) ) )  { return false; }
       
       const T A_ji_real_abs = (std::abs)(A_ji_real);
       const T A_ji_imag_abs = (std::abs)(A_ji_imag);
@@ -396,7 +396,7 @@ is_approx_sym_worker(const Mat<eT>& A)
       const  T  A_ji_real = std::real(A_ji);
       const  T  A_ji_imag = std::imag(A_ji);
       
-      if( ( ((A_ij_real == T(0)) && (A_ij_imag == T(0))) || ((A_ji_real == T(0)) && (A_ji_imag == T(0))) ) && (A_ij != A_ji) )  { return false; }
+      if( ( ((A_ij_real == T(0)) && (A_ij_imag == T(0))) || ((A_ji_real == T(0)) && (A_ji_imag == T(0))) ) && ( (A_ij_real != A_ji_real) || (A_ij_imag != A_ji_imag) ) )  { return false; }
       
       const T A_ji_real_abs = (std::abs)(A_ji_real);
       const T A_ji_imag_abs = (std::abs)(A_ji_imag);
