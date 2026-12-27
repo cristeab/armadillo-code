@@ -283,11 +283,6 @@ Adaptations may be required for 32 bit systems, later versions of Windows and/or
 For example, options such as `ARMA_BLAS_LONG_LONG` and `ARMA_BLAS_UNDERSCORE`,
 defined in `include/armadillo_bits/config.hpp`, may need to be either enabled or disabled.
 
-The folder `examples/lib_win64` contains a copy of lib and dll files
-obtained from a pre-compiled release of OpenBLAS:
-https://github.com/OpenMathLib/OpenBLAS/releases  
-The compilation was done by a third party.  USE AT YOUR OWN RISK.
-
 **Caveat:** 
 for any high performance scientific/engineering workloads,
 we strongly recommend using a Linux-based operating system, such as:
