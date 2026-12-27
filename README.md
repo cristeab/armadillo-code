@@ -3,42 +3,6 @@ https://arma.sourceforge.net
 
 ---
 
-### Quick Links  
-
-- [download latest stable release](https://arma.sourceforge.net/download.html)
-- [documentation for functions and classes](https://arma.sourceforge.net/docs.html)
-- [bug reports & questions](https://arma.sourceforge.net/faq.html)  
-
----
- 
-### Contents
-
-1.  [Introduction](#1-introduction)
-2.  [Citation Details](#2-citation-details)
-3.  [Distribution License](#3-distribution-license)
-
-4.  [Prerequisites and Dependencies](#4-prerequisites-and-dependencies)
-
-5.  [Linux and macOS: Installation](#5-linux-and-macos-installation)
-6.  [Linux and macOS: Compiling and Linking](#6-linux-and-macos-compiling-and-linking)
-
-7.  [Windows: Installation](#7-windows-installation)
-8.  [Windows: Compiling and Linking](#8-windows-compiling-and-linking)
-
-9.  [Support for OpenBLAS and Intel MKL](#9-support-for-openblas-and-intel-mkl)
-10. [Support for OpenMP](#10-support-for-openmp)
-
-11. [Documentation of Functions and Classes](#11-documentation-of-functions-and-classes)
-12. [Caveat on use of C++11 auto Keyword](#12-caveat-on-use-of-c11-auto-keyword)
-
-13. [API Stability and Version Policy](#13-api-stability-and-version-policy)
-14. [Bug Reports and Frequently Asked Questions](#14-bug-reports-and-frequently-asked-questions)
-
-15. [Prohibition on Use of Large Language Models (LLMs)](#15-prohibition-on-use-of-large-language-models-llms)
-16. [Related Software Using Armadillo](#16-related-software-using-armadillo)
-
----
-
 ### 1. Introduction
 
 Armadillo is a high quality C++ library for linear algebra and scientific computing,
@@ -420,15 +384,6 @@ https://arma.sourceforge.net/contact.html
 
 Further information about Armadillo is on the frequently asked questions page:  
 https://arma.sourceforge.net/faq.html
-
----
-
-### 15: Prohibition on Use of Large Language Models (LLMs)
-
-The Armadillo codebase has been developed entirely without the use of LLMs.
-We do not accept any code which has been created (directly or indirectly)
-with the aid of LLMs. This is due to issues with code provenance and low quality
-of LLM generated code.
 
 ---
 
