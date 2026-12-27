@@ -106,7 +106,6 @@ Cube<eT>::Cube(const SizeCube& s)
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline
@@ -137,7 +136,6 @@ Cube<eT>::Cube(const uword in_n_rows, const uword in_n_cols, const uword in_n_sl
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline

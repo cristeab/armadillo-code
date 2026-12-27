@@ -28,7 +28,7 @@ struct podarray_prealloc_n_elem
 
 
 
-//! A lightweight array for POD types. For internal use only!
+//! A lightweight array for POD types.
 template<typename eT>
 class podarray
   {

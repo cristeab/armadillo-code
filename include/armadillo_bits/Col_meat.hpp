@@ -90,7 +90,6 @@ Col<eT>::Col(const SizeMat& s)
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline
@@ -112,7 +111,6 @@ Col<eT>::Col(const uword in_n_elem, const arma_initmode_indicator<do_zeros>&)
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline
@@ -136,7 +134,6 @@ Col<eT>::Col(const uword in_n_rows, const uword in_n_cols, const arma_initmode_i
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline

@@ -21,7 +21,6 @@
 
 
 
-// internal use only
 template<typename eT>
 struct solve_factoriser_trimat_helper
   {
@@ -32,7 +31,6 @@ struct solve_factoriser_trimat_helper
 
 
 
-// internal use only
 template<typename eT>
 struct solve_factoriser_sympd_helper
   {
@@ -44,7 +42,6 @@ struct solve_factoriser_sympd_helper
 
 
 
-// internal use only
 template<typename eT>
 struct solve_factoriser_square_helper
   {
@@ -55,7 +52,6 @@ struct solve_factoriser_square_helper
 
 
 
-// internal use only
 template<typename eT>
 struct solve_factoriser_rect_helper
   {
@@ -66,7 +62,6 @@ struct solve_factoriser_rect_helper
 
 
 
-// internal use only
 template<typename eT>
 struct solve_factoriser_approx_helper
   {

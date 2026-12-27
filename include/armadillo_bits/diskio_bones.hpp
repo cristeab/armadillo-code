@@ -20,7 +20,7 @@
 //! @{
 
 
-//! class for saving and loading matrices and fields - INTERNAL USE ONLY!
+//! class for saving and loading matrices and fields
 struct diskio
   {
   [[deprecated]] inline static file_type guess_file_type(std::istream& f);

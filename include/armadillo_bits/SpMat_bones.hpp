@@ -340,8 +340,8 @@ class SpMat : public SpBase< eT, SpMat<eT> >
   inline SpMat&  reshape(const uword in_rows, const uword in_cols);
   inline SpMat&  reshape(const SizeMat& s);
   
-  inline void  reshape_helper_generic(const uword in_rows, const uword in_cols);  //! internal use only
-  inline void  reshape_helper_intovec();                                          //! internal use only
+  inline void  reshape_helper_generic(const uword in_rows, const uword in_cols);
+  inline void  reshape_helper_intovec();
   
   template<typename functor> inline       SpMat&  for_each(functor F);
   template<typename functor> inline const SpMat&  for_each(functor F) const;

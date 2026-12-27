@@ -101,7 +101,6 @@ Mat<eT>::Mat(const SizeMat& s)
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline
@@ -131,7 +130,6 @@ Mat<eT>::Mat(const uword in_n_rows, const uword in_n_cols, const arma_initmode_i
 
 
 
-//! internal use only
 template<typename eT>
 template<bool do_zeros>
 inline

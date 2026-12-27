@@ -21,7 +21,7 @@
 
 
 
-// this class is for internal use only; subject to change and/or removal without notice
+// this class is subject to change and/or removal without notice
 template<typename eT>
 class MapMat
   {

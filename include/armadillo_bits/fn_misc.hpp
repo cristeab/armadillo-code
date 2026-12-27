@@ -558,7 +558,6 @@ affmul(const T1& A, const T2& B)
 
 namespace priv
   {
-  // internal use only
   template<typename eT>
   arma_warn_unused
   inline
